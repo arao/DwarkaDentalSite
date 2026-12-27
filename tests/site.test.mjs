@@ -128,12 +128,13 @@ for (const { label, site, base, preview } of builds) {
       for (const { file, html } of fullPages) assert.equal(html.includes('data-choose'), preview, file);
     });
 
-    await t.test('credits every patient review to a public page', () => {
+    await t.test('shows the Google rating, and credits every patient review to Google', () => {
       const home = read('/');
-      const quotes = home.match(/<blockquote[^>]*>/g);
-      assert.ok(quotes.length >= 3);
-      for (const quote of quotes) assert.match(quote, /cite="https:\/\//);
-      assert.ok(home.includes('4.8') && home.includes('https://maps.app.goo.gl/mw5jpnphAsJYiGzu6'));
+      const listing = 'https://maps.app.goo.gl/mw5jpnphAsJYiGzu6';
+      assert.match(visibleText(home), /What patients say\s+4\.8\s+out of 5 on Google/);
+      assert.ok(home.includes(`href="${listing}"`));
+      for (const quote of home.match(/<blockquote[^>]*>/g) ?? []) assert.ok(quote.includes(`cite="${listing}"`), quote);
+      for (const { file, html } of pages) assert.doesNotMatch(html, /practo/i, file);
     });
 
     await t.test('shows the fee and address wherever people decide', () => {

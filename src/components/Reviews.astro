@@ -1,7 +1,8 @@
 ---
 import clinic from '../data/clinic.json';
 import reviews from '../data/reviews.json';
-const { google, sources, quotes } = reviews;
+const { google } = reviews;
+const quotes: string[] = reviews.quotes;
 ---
 <div class="reviews">
   <div class="rating">
@@ -9,14 +10,16 @@ const { google, sources, quotes } = reviews;
     <p>out of 5 on Google, {google.checked}</p>
     <p class="actions"><a class="button" href={clinic.googleListing}>Read our Google reviews</a></p>
   </div>
-  <ul>
-    {quotes.map(({ text, source }) => (
-      <li>
-        <blockquote cite={sources[source as keyof typeof sources]}>{text}</blockquote>
-        <p>Patient review on <a href={sources[source as keyof typeof sources]}>{source}</a></p>
-      </li>
-    ))}
-  </ul>
+  {quotes.length > 0 && (
+    <ul>
+      {quotes.map((text) => (
+        <li>
+          <blockquote cite={clinic.googleListing}>{text}</blockquote>
+          <p>Patient review on Google</p>
+        </li>
+      ))}
+    </ul>
+  )}
 </div>
 <style>
   .reviews { display: grid; gap: 2.5rem 5rem; margin-top: 2rem; }
@@ -25,6 +28,5 @@ const { google, sources, quotes } = reviews;
   ul { display: grid; gap: 2rem; }
   blockquote { margin: 0; max-width: 38rem; font-size: 1.4rem; line-height: 1.35; font-weight: 500; }
   li p { margin-top: 0.3rem; }
-  li a { display: inline-block; padding-block: 0.6rem; font-weight: 650; }
   @media (min-width: 60rem) { .reviews { grid-template-columns: 20rem 1fr; } }
 </style>
