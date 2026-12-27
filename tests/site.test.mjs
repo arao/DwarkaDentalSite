@@ -89,9 +89,8 @@ for (const { label, site, base, preview } of builds) {
       assert.equal(read('/kids-dentistry/').includes(draftOnlyText), preview);
     });
 
-    await t.test('names Dr. Jaiveer as founder and lists him first', () => {
-      assert.match(visibleText(read('/dr-jaiveer-yadav/')), /founded Dwarka Dental/);
-      assert.doesNotMatch(read('/dr-komal-yadav/').match(/<main[\s\S]*<\/main>/)[0], /found(er|ed)/i);
+    await t.test('names both doctors as co-founders and lists Dr. Jaiveer first', () => {
+      for (const path of ['/dr-jaiveer-yadav/', '/dr-komal-yadav/']) assert.match(visibleText(read(path)), /Co-founder[\s\S]*founded Dwarka Dental with/, path);
       for (const path of ['/', '/dentist-dwarka-dental-about-us/', '/root-canal-treatment/']) {
         const main = read(path).match(/<main[\s\S]*<\/main>/)[0];
         assert.ok(main.indexOf('/dr-jaiveer-yadav/') < main.indexOf('/dr-komal-yadav/'), path);
