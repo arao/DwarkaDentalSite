@@ -146,6 +146,17 @@ for (const { label, site, base, preview } of builds) {
       for (const { file, html } of pages) assert.doesNotMatch(html, /practo/i, file);
     });
 
+    await t.test('shows the clinic on a map that loads late, and says so on the privacy page', () => {
+      for (const path of ['/', '/contact-us/']) {
+        const [map] = read(path).match(/<iframe[^>]*>/) ?? [];
+        assert.ok(map, path);
+        assert.match(map, /src="https:\/\/www\.google\.com\/maps\/embed\?[^"]*0x390d1ad09db896e5%3A0x9b7b2a215a0a65bd/);
+        assert.match(map, /loading="lazy"/);
+        assert.match(map, /title="Map showing Dwarka Dental"/);
+      }
+      assert.match(visibleText(read('/privacy/')), /map on the home and Find us pages comes from Google/);
+    });
+
     await t.test('links the clinic Instagram from every page and tells search engines it is ours', () => {
       const instagram = 'https://www.instagram.com/dentaldwarka/';
       for (const { file, html } of pages) {

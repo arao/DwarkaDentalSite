@@ -34,5 +34,6 @@
   "payment": "UPI and cards accepted",
   "parking": "Parking is available at the clinic",
   "googleListing": "https://maps.app.goo.gl/mw5jpnphAsJYiGzu6",
+  "googleMapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500!2d77.043488!3d28.58813!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1ad09db896e5%3A0x9b7b2a215a0a65bd!2sDwarka%20Dental!5e0!3m2!1sen!2sin",
   "instagram": { "label": "@dentaldwarka", "url": "https://www.instagram.com/dentaldwarka/" }
 }

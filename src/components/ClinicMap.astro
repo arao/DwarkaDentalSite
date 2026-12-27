@@ -1,0 +1,7 @@
+---
+import clinic from '../data/clinic.json';
+---
+<iframe src={clinic.googleMapEmbed} title={`Map showing ${clinic.name}`} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<style>
+  iframe { display: block; width: 100%; height: clamp(20rem, 50vh, 28rem); margin-top: 2.5rem; border: 0; border-radius: 0.5rem; background: var(--tint); }
+</style>
