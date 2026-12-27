@@ -13,10 +13,10 @@ const { bookButton = true } = Astro.props;
 </dl>
 {bookButton && <div class="actions"><a class="button" href={href('/book-appointment/')}>Book an appointment</a></div>}
 <style>
-  .facts { display: grid; gap: 1.75rem 3rem; margin-block: 2rem; }
+  .facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem 3rem; margin-block: 2rem; }
   dt { font-weight: 700; color: var(--brand); }
   dd { font-size: 1.25rem; line-height: 1.4; }
-  .fee dd { font-size: clamp(4rem, 18vw, 7rem); font-weight: 800; font-stretch: 125%; line-height: 1; letter-spacing: -0.03em; color: var(--brand); }
+  .fee dd { font-size: min(clamp(4rem, 18vw, 7rem), 24vw); font-weight: 800; font-stretch: 125%; line-height: 1; letter-spacing: -0.03em; color: var(--brand); }
   .day { display: block; }
   .day + .day { margin-top: 0.4rem; }
   .day b { display: block; font-size: 1.1rem; font-weight: 600; }
