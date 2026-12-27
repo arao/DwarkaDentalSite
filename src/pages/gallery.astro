@@ -15,7 +15,7 @@ const photos = [
   ['wiping-chair', 'Wiping down a dental chair'],
 ].map(([file, caption]) => ({ src: files[`../assets/photos/${file}.jpg`].default, caption }));
 ---
-<Base title="Clinic Photos | Dwarka Dental, Sector 11, New Delhi" description="See the reception, treatment rooms and sterilisation equipment at Dwarka Dental in Sunview Apartments, Sector 11, Dwarka, before you visit." ground="aqua" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Clinic photos', path: '/gallery/' }])]}>
+<Base title="Clinic Photos | Dwarka Dental, Sector 11, New Delhi" description="See the reception, treatment rooms and sterilisation equipment at Dwarka Dental in Sunview Apartments, Sector 11, Dwarka, before you visit." ground="tint" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Clinic photos', path: '/gallery/' }])]}>
   <PageHead heading="Clinic photos" lead="See where you are coming before you come." />
   <ul class="wrap band">
     {photos.map(({ src, caption }, index) => (

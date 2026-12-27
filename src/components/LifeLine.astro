@@ -6,7 +6,7 @@ import logo from '../assets/logo-mark.svg?url';
 const stages = [
   { name: 'First tooth', drawing: 'milkTooth', width: 75, weight: 400,
     text: 'Bring your child in when the first tooth appears, or by the first birthday. The visit is short: a look, a chat, and brushing advice for you. Dr. Komal Yadav sees our youngest patients.',
-    links: [['/kids-dentistry/', "Kids' smiles"]] },
+    links: [['/kids-dentistry/', "Children's dentistry"]] },
   { name: 'School years', drawing: 'toothbrush', width: 85, weight: 480,
     text: 'Regular check-ups with Dr. Komal catch a cavity while it is small. When one does need treatment, a filling repairs the tooth.',
     links: [['/dental-filling/', 'Fillings']] },
@@ -53,25 +53,31 @@ const stages = [
 </section>
 
 <style>
-  .life { background: var(--aqua); padding-bottom: clamp(5rem, 12vw, 8rem); overflow: clip; }
+  .life { padding-bottom: clamp(5rem, 12vw, 8rem); overflow: clip; }
   .start { position: relative; height: 2.5rem; }
   .start .rails { inset-block: 0; }
   .start .rails::before, .start .rails::after { border-radius: 1rem 1rem 0 0; }
   .stage { position: relative; }
   .stage > .rails { top: calc(var(--drawing) * 0.9 - 1px); bottom: 0; }
+  .stage { display: grid; grid-template-columns: var(--drawing) 1fr; column-gap: 1rem; align-items: center; }
   .stage :global(.drawing) { position: relative; }
-  .text { padding: 0.25rem 0 2.5rem var(--indent); max-width: 40rem; }
-  h3 { font-size: clamp(2.3rem, 10vw, 4rem); letter-spacing: -0.015em; }
-  h3 span { color: var(--indigo); font-variant-numeric: lining-nums; margin-right: 0.15em; }
-  .text p { margin-top: 0.75rem; font-size: 1.2rem; }
+  .text { display: contents; }
+  .text p, .text ul { grid-column: 1 / -1; max-width: 40rem; padding-left: var(--indent); }
+  .text ul { padding-bottom: 1.5rem; }
+  h3 { font-size: clamp(1.9rem, 8.5vw, 4rem); letter-spacing: -0.015em; }
+  h3 span { color: var(--brand); font-variant-numeric: lining-nums; margin-right: 0.15em; }
+  .text p { margin-top: 0.25rem; font-size: 1.2rem; }
   .text ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 0.5rem; }
   .text ul a { display: inline-block; padding-block: 0.6rem; font-weight: 650; }
   .join .drawing { aspect-ratio: 400 / 335; height: auto; }
-  .join-text { margin-top: 1.5rem; padding-left: var(--indent); font-size: 1.6rem; font-weight: 700; color: var(--indigo); }
+  .join-text { margin-top: 1.5rem; padding-left: var(--indent); font-size: 1.6rem; font-weight: 700; color: var(--brand); }
   @media (min-width: 60rem) {
     .start { height: 0; }
-    .stage { display: grid; grid-template-columns: var(--drawing) 1fr; column-gap: 4rem; align-items: center; }
-    .text { padding: 0; }
+    .stage { column-gap: 4rem; }
+    .text { display: block; }
+    .text p, .text ul { padding: 0; }
+    .text p { margin-top: 0.75rem; }
+    h3 { font-size: 4rem; }
     .join { display: grid; grid-template-columns: var(--drawing) 1fr; column-gap: 4rem; align-items: center; }
     .join-text { margin: 0; padding: 0; font-size: 2.2rem; }
   }

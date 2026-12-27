@@ -8,9 +8,10 @@ import clinic from '../data/clinic.json';
 import doctors from '../data/doctors.json';
 import { defaultMessage, href, isPreview, mapHref, telHref, whatsappTo } from '../lib/links';
 import { clinicSchema } from '../lib/schema';
+import PreviewPalettes from '../components/PreviewPalettes.astro';
 
-interface Props { title: string; description: string; schema?: object[]; ground?: 'aqua' | 'white'; index?: boolean }
-const { title, description, schema = [], ground = 'white', index = true } = Astro.props;
+interface Props { title: string; description: string; schema?: object[]; ground?: 'tint' | 'white'; index?: boolean; forChildren?: boolean }
+const { title, description, schema = [], ground = 'white', index = true, forChildren = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const shareImage = new URL(href('/og.png'), Astro.site).href;
 const nav = [
@@ -48,9 +49,10 @@ const { main } = clinic.phones;
       <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
     ))}
   </head>
-  <body>
+  <body class:list={[{ 'for-children': forChildren }]}>
     <a class="skip" href="#content">Skip to content</a>
     {isPreview && <p class="draft">Draft for review. The doctors have not checked the treatment text yet.</p>}
+    {isPreview && <PreviewPalettes />}
     <header class:list={['site-header', `band-${ground}`]}>
       <div class="wrap">
         <a class="brand" href={href('/')}>
@@ -84,6 +86,7 @@ const { main } = clinic.phones;
         </address>
         <ul>
           <li><a href={telHref(main.number)}>{main.label}</a></li>
+          <li><a href={telHref(clinic.phones.second.number)}>{clinic.phones.second.label}</a></li>
           <li><a href={telHref(clinic.phones.landline.number)}>{clinic.phones.landline.label}</a></li>
           <li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li>
           <li><a href={href('/privacy/')}>Privacy</a></li>
@@ -112,9 +115,9 @@ const { main } = clinic.phones;
   .nav-wide a:hover { text-decoration: underline; }
   .call .number { display: none; }
   .nav-small { position: relative; }
-  .nav-small summary { display: flex; align-items: center; min-height: 3rem; padding-inline: 0.5rem; font-weight: 650; color: var(--indigo); cursor: pointer; list-style: none; }
+  .nav-small summary { display: flex; align-items: center; min-height: 3rem; padding-inline: 0.5rem; font-weight: 650; color: var(--brand); cursor: pointer; list-style: none; }
   .nav-small summary::-webkit-details-marker { display: none; }
-  .nav-small nav { position: absolute; right: 0; z-index: 5; width: 14rem; padding: 0.75rem; border-radius: 0.5rem; background: var(--indigo); }
+  .nav-small nav { position: absolute; right: 0; z-index: 5; width: 14rem; padding: 0.75rem; border-radius: 0.5rem; background: var(--brand); }
   .nav-small nav a { display: block; padding: 0.65rem 0.75rem; color: var(--white); font-size: 1.2rem; text-decoration: none; }
   footer { padding-block: 4rem 7rem; background: var(--ink); color: var(--white); }
   footer .wrap { display: grid; gap: 2rem; }
@@ -125,9 +128,9 @@ const { main } = clinic.phones;
   .registrations { font-size: 1rem; }
   .registrations span { display: block; }
   .bottom-bar { position: fixed; inset: auto 0 0; z-index: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--white); border-top: 1px solid var(--white); padding-bottom: env(safe-area-inset-bottom); }
-  .bottom-bar a { display: grid; place-items: center; min-height: 3.5rem; background: var(--indigo); color: var(--white); font-size: 1.2rem; font-weight: 650; text-decoration: none; }
-  .bottom-bar a + a { background: var(--ink); }
-  .bottom-bar a:focus-visible { outline-color: var(--white); outline-offset: -6px; box-shadow: none; }
+  .bottom-bar a { display: grid; place-items: center; min-height: 3.5rem; background: var(--action); color: var(--action-text); font-size: 1.2rem; font-weight: 650; text-decoration: none; }
+  .bottom-bar a + a { background: var(--ink); color: var(--white); }
+  .bottom-bar a:focus-visible { outline-color: currentColor; outline-offset: -6px; box-shadow: none; }
   @media (min-width: 60rem) {
     .nav-wide { display: flex; }
     .site-header .brand img { width: 4rem; height: auto; margin-left: 0.6rem; }

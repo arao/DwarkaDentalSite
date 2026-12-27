@@ -89,6 +89,33 @@ for (const { label, site, base, preview } of builds) {
       assert.equal(read('/kids-dentistry/').includes(draftOnlyText), preview);
     });
 
+    await t.test('sends calls and WhatsApp to the main number', () => {
+      for (const { file, html } of fullPages) {
+        assert.ok(html.includes('tel:+919599642551') && html.includes('wa.me/919599642551'), file);
+        assert.ok(!html.includes('wa.me/918860133673'), file);
+      }
+    });
+
+    await t.test('shows the colour choices only in preview', () => {
+      for (const { file, html } of fullPages) assert.equal(html.includes('data-choose'), preview, file);
+    });
+
+    await t.test('credits every patient review to a public page', () => {
+      const home = read('/');
+      const quotes = home.match(/<blockquote[^>]*>/g);
+      assert.ok(quotes.length >= 3);
+      for (const quote of quotes) assert.match(quote, /cite="https:\/\//);
+      assert.ok(home.includes('4.8') && home.includes('https://maps.app.goo.gl/mw5jpnphAsJYiGzu6'));
+    });
+
+    await t.test('shows the fee and address wherever people decide', () => {
+      for (const path of ['/book-appointment/', '/dr-komal-yadav/', '/dr-jaiveer-yadav/', '/kids-dentistry/']) {
+        const main = visibleText(read(path).match(/<main[\s\S]*<\/main>/)[0]);
+        assert.ok(main.includes('₹500') && main.includes('Pocket 4'), path);
+      }
+      assert.match(visibleText(read('/').match(/<h1[\s\S]*?<\/h1>/)[0]), /dental clinic in Sector 11, Dwarka/);
+    });
+
     await t.test('gives search engines readable clinic details', () => {
       for (const { file, html } of fullPages) {
         const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));

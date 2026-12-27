@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import BookingActions from '../components/BookingActions.astro';
+import VisitFacts from '../components/VisitFacts.astro';
 import clinic from '../data/clinic.json';
 import { defaultMessage } from '../lib/links';
 import { breadcrumbSchema } from '../lib/schema';
 const who = ['Myself', 'My child', 'A parent or grandparent', 'Someone else'];
 const reasons = ['Check-up', 'Tooth pain', "Child's visit", 'Missing tooth or implant', 'Root canal', 'Braces or aligners', 'Gums', 'Smile, whitening or veneers', 'Wisdom tooth', 'Something else'];
 ---
-<Base title="Book a Dentist Appointment in Dwarka | Dwarka Dental" description="Book a visit to Dwarka Dental, Sector 11, by WhatsApp or phone. Tuesday to Sunday, 10 AM to 2 PM and 5 PM to 9 PM. Consultation ₹500." ground="aqua" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book', path: '/book-appointment/' }])]}>
+<Base title="Book a Dentist Appointment in Dwarka | Dwarka Dental" description="Book a visit to Dwarka Dental, Sector 11, by WhatsApp or phone. Tuesday to Sunday, 10 AM to 2 PM and 5 PM to 9 PM. Consultation ₹500." ground="tint" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book', path: '/book-appointment/' }])]}>
   <PageHead heading="Book an appointment" lead={`Message or call us. We are open ${clinic.hours.daysLabel}, ${clinic.hours.sessions.map(({ label }) => label).join(' and ')}.`}>
     <BookingActions message={defaultMessage} />
   </PageHead>
@@ -29,6 +30,9 @@ const reasons = ['Check-up', 'Tooth pain', "Child's visit", 'Missing tooth or im
       <p class="small">Nothing is sent until you press send in WhatsApp. This website does not keep your details.</p>
     </form>
   </div>
+  <section class="band band-tint" aria-labelledby="visit-title">
+    <div class="wrap"><h2 id="visit-title">Plan your visit</h2><VisitFacts bookButton={false} /></div>
+  </section>
 </Base>
 <script>
   import { buildMessage, dateProblem, whatsappHref } from '../lib/booking.js';
@@ -67,11 +71,11 @@ const reasons = ['Check-up', 'Tooth pain', "Child's visit", 'Missing tooth or im
   form h2 + p { margin-top: 0.6rem; }
   .field { margin: 1.5rem 0 0; padding: 0; border: 0; }
   label, legend { display: block; padding: 0; font-weight: 650; }
-  input:not([type='radio']), select, textarea { width: 100%; min-height: 3rem; margin-top: 0.4rem; padding: 0.6rem 0.8rem; border: 2px solid var(--indigo); border-radius: 0.5rem; background: var(--white); color: var(--ink); font: inherit; }
+  input:not([type='radio']), select, textarea { width: 100%; min-height: 3rem; margin-top: 0.4rem; padding: 0.6rem 0.8rem; border: 2px solid var(--brand); border-radius: 0.5rem; background: var(--white); color: var(--ink); font: inherit; }
   [aria-invalid='true'] { border-width: 3px; border-color: #b00020; }
   .problem { display: block; color: #b00020; font-weight: 600; }
   .choice { display: flex; align-items: center; gap: 0.7rem; min-height: 2.9rem; font-weight: 500; }
-  .choice input { width: 1.4rem; height: 1.4rem; accent-color: var(--indigo); }
+  .choice input { width: 1.4rem; height: 1.4rem; accent-color: var(--brand); }
   .button { margin-top: 1.75rem; }
   .small { margin-top: 1rem; font-size: 1rem; }
 </style>

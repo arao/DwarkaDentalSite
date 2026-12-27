@@ -3,13 +3,14 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from './PageHead.astro';
 import BookingActions from './BookingActions.astro';
+import VisitFacts from './VisitFacts.astro';
 import { doctorSchema, breadcrumbSchema } from '../lib/schema';
 interface Props { doctor: any; title: string; description: string; photo: ImageMetadata; second: ImageMetadata; secondAlt: string }
 const { doctor, title, description, photo, second, secondAlt } = Astro.props;
 const trail = [{ name: 'Home', path: '/' }, { name: 'Our dentists', path: '/dentist-dwarka-dental-about-us/' }];
 const { registration } = doctor;
 ---
-<Base title={title} description={description} ground="aqua" schema={[doctorSchema(doctor), breadcrumbSchema([...trail, { name: doctor.name, path: `/${doctor.slug}/` }])]}>
+<Base title={title} description={description} ground="tint" schema={[doctorSchema(doctor), breadcrumbSchema([...trail, { name: doctor.name, path: `/${doctor.slug}/` }])]}>
   <PageHead heading={doctor.name} lead={`${doctor.role}. ${doctor.focus}.`} trail={trail}>
     <BookingActions message={`Hello Dwarka Dental, I would like an appointment with ${doctor.name}.`} />
   </PageHead>
@@ -29,6 +30,9 @@ const { registration } = doctor;
       </ul>
     </div>
   </div>
+  <section class="band band-tint" aria-labelledby="visit-title">
+    <div class="wrap"><h2 id="visit-title">Plan your visit</h2><VisitFacts /></div>
+  </section>
 </Base>
 <style>
   .columns { display: grid; gap: 3rem 4rem; padding-block: clamp(2.5rem, 7vw, 5rem); }

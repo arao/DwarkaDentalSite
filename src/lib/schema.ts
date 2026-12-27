@@ -7,7 +7,7 @@ const clinicId = absolute('/') + '#clinic';
 
 type Doctor = (typeof doctors)[keyof typeof doctors];
 
-const allPhones = [clinic.phones.main, clinic.phones.landline, ...clinic.phones.others];
+const allPhones = [clinic.phones.main, clinic.phones.second, clinic.phones.landline, ...clinic.phones.others];
 
 export const clinicSchema = () => ({
   '@context': 'https://schema.org',
@@ -29,6 +29,7 @@ export const clinicSchema = () => ({
     postalCode: clinic.address.postalCode,
     addressCountry: 'IN',
   },
+  hasMap: clinic.googleListing,
   geo: { '@type': 'GeoCoordinates', ...clinic.position },
   openingHoursSpecification: clinic.hours.sessions.map(({ opens, closes }) => ({
     '@type': 'OpeningHoursSpecification', dayOfWeek: clinic.hours.openDays, opens, closes,

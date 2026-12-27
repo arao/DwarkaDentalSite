@@ -1,8 +1,9 @@
 ---
-import { href, whatsappTo } from '../lib/links';
+import clinic from '../data/clinic.json';
+import { href, telHref, whatsappTo } from '../lib/links';
 const choices = [
-  { label: 'Tooth pain', path: '/root-canal-treatment/', link: 'About root canal treatment', answer: 'Pain that lingers after hot or cold, or wakes you at night, can mean the nerve is affected. A check and an X-ray show whether a filling is enough or the tooth needs a root canal.', topic: 'tooth pain' },
-  { label: 'My child', path: '/kids-dentistry/', link: "About kids' smiles", answer: 'From the first tooth to the teenage years. Dr. Komal Yadav has a special interest in children\'s dentistry and keeps the first visit short and gentle.', topic: 'my child' },
+  { label: 'Tooth pain', path: '/root-canal-treatment/', link: 'About root canal treatment', answer: 'Pain that lingers after hot or cold, or wakes you at night, can mean the nerve is affected. A check and an X-ray show whether a filling is enough or the tooth needs a root canal.', topic: 'tooth pain', callFirst: true },
+  { label: 'My child', path: '/kids-dentistry/', link: "About children's dentistry", answer: 'From the first tooth to the teenage years. Dr. Komal Yadav has a special interest in children\'s dentistry and keeps the first visit short and gentle.', topic: 'my child' },
   { label: 'Missing tooth', path: '/dental-implants/', link: 'About dental implants', answer: 'An implant, a bridge or a denture can fill the gap. Dr. Jaiveer Yadav, a prosthodontist, will explain which ones suit your mouth.', topic: 'a missing tooth' },
   { label: 'Crooked teeth', path: '/orthodontics-treatment/', link: 'About braces and aligners', answer: 'Braces, lingual braces behind the teeth, or clear aligners. The first visit is to see which of them can move your teeth where they need to go.', topic: 'crooked teeth' },
   { label: 'Bleeding gums', path: '/gum-disease/', link: 'About gum care', answer: 'Gums that bleed when you brush are often inflamed. Cleaning above and below the gum line is usually the first step.', topic: 'bleeding gums' },
@@ -18,13 +19,14 @@ const choices = [
     ))}
   </ul>
   <div class="answers">
-    {choices.map(({ path, link, answer, topic }, index) => (
+    {choices.map(({ path, link, answer, topic, callFirst }, index) => (
       <div id={`answer-${index}`} class="answer" hidden>
-        <p>{answer}</p>
         <div class="actions">
-          <a class="button" href={whatsappTo(`Hello Dwarka Dental, I need help with ${topic}.`)}>Ask on WhatsApp</a>
+          {callFirst && <a class="button" href={telHref(clinic.phones.main.number)}>Call {clinic.phones.main.label}</a>}
+          <a class:list={['button', { 'button-quiet': callFirst }]} href={whatsappTo(`Hello Dwarka Dental, I need help with ${topic}.`)}>Ask on WhatsApp</a>
           <a class="button button-quiet" href={href(path)}>{link}</a>
         </div>
+        <p>{answer}</p>
       </div>
     ))}
   </div>
@@ -33,6 +35,8 @@ const choices = [
 <script>
   const picker = document.querySelector('.picker')!;
   const links = [...picker.querySelectorAll<HTMLAnchorElement>('[data-answer]')];
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   const show = (chosen: HTMLAnchorElement | null) => {
     for (const link of links) {
@@ -49,6 +53,7 @@ const choices = [
       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
       show(link.getAttribute('aria-expanded') === 'true' ? null : link);
+      document.getElementById(link.dataset.answer!)!.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
     });
     link.addEventListener('keydown', (event) => {
       if (event.key !== ' ') return;
@@ -64,10 +69,10 @@ const choices = [
   ul { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
   li a {
     display: flex; align-items: center; min-height: 3rem; padding: 0.4rem 1.1rem 0.3rem;
-    border: 2px solid var(--indigo); border-radius: 1.5rem; background: var(--white);
+    border: 2px solid var(--brand); border-radius: 1.5rem; background: var(--white);
     font-size: 1.15rem; font-weight: 600; text-decoration: none;
   }
-  li a:hover, li a[aria-expanded='true'] { background: var(--indigo); color: var(--white); }
-  .answer { margin-top: 1.5rem; max-width: 34rem; }
-  .answer p { margin-bottom: 1rem; font-size: 1.25rem; line-height: 1.4; }
+  li a:hover, li a[aria-expanded='true'] { background: var(--brand); color: var(--white); }
+  .answer { margin-top: 1.5rem; max-width: 34rem; scroll-margin-block: 1rem 5rem; }
+  .answer p { margin-top: 1rem; font-size: 1.25rem; line-height: 1.4; }
 </style>

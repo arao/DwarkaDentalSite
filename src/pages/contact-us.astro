@@ -6,14 +6,19 @@ import VisitFacts from '../components/VisitFacts.astro';
 import clinic from '../data/clinic.json';
 import { defaultMessage, telHref } from '../lib/links';
 import { breadcrumbSchema } from '../lib/schema';
-const phones = [clinic.phones.main, clinic.phones.landline, ...clinic.phones.others];
+const phones = [
+  { ...clinic.phones.main, note: 'call or WhatsApp' },
+  { ...clinic.phones.second, note: 'call or WhatsApp' },
+  { ...clinic.phones.landline, note: 'landline' },
+  ...clinic.phones.others.map((phone) => ({ ...phone, note: 'call' })),
+];
 ---
-<Base title="Contact Dwarka Dental: Address, Hours, Phone | Sector 11" description="Dwarka Dental, Sunview Apartments, Flat no 564, Pocket 4, Sector 11, Dwarka, New Delhi 110075. Call or WhatsApp 88601 33673. Closed on Mondays." ground="aqua" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Find us', path: '/contact-us/' }])]}>
+<Base title="Contact Dwarka Dental: Address, Hours, Phone | Sector 11" description="Dwarka Dental, Sunview Apartments, Flat no 564, Pocket 4, Sector 11, Dwarka, New Delhi 110075. Call or WhatsApp 95996 42551. Closed on Mondays." ground="tint" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Find us', path: '/contact-us/' }])]}>
   <PageHead heading="Find us" lead="We are in Sunview Apartments, Pocket 4, Sector 11, Dwarka."><BookingActions message={defaultMessage} /></PageHead>
   <div class="wrap band">
     <VisitFacts />
     <h2>Phone and email</h2>
-    <ul>{phones.map(({ label, number }) => <li><a href={telHref(number)}>{label}</a></li>)}<li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li></ul>
+    <ul>{phones.map(({ label, number, note }) => <li><a href={telHref(number)}>{label}</a> {note}</li>)}<li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li></ul>
   </div>
 </Base>
 <style>

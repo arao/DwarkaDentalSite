@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Picker from '../components/Picker.astro';
 import LifeLine from '../components/LifeLine.astro';
 import Doctors from '../components/Doctors.astro';
+import Reviews from '../components/Reviews.astro';
 import VisitFacts from '../components/VisitFacts.astro';
 import both from '../assets/photos/both-doctors.jpg';
 import reception from '../assets/photos/reception.jpg';
@@ -11,6 +12,8 @@ import treatmentRoom from '../assets/photos/treatment-room.jpg';
 import wiping from '../assets/photos/wiping-chair.jpg';
 import sealing from '../assets/photos/sealing-instruments.jpg';
 import loading from '../assets/photos/loading-autoclave.jpg';
+import childVisit from '../assets/child-visit.svg?url';
+import clinic from '../data/clinic.json';
 import { href } from '../lib/links';
 
 const hygiene = [
@@ -29,17 +32,17 @@ const questions = [
 <Base
   title="Dentist in Dwarka Sector 11, New Delhi | Dwarka Dental"
   description="Family dental clinic in Sector 11, Dwarka. Children's dentistry, root canal treatment, braces and dental implants. Open Tuesday to Sunday. Consultation ₹500."
-  ground="aqua"
+  ground="tint"
 >
   <section class="hero">
     <div class="wrap">
       <div class="rails"></div>
       <div class="hero-text">
-        <h1><span class="young">From the first tooth</span> <span class="grown">to a full new set.</span></h1>
-        <p class="lead">Dr. Komal Yadav and Dr. Jaiveer Yadav look after families in Sector 11, Dwarka.</p>
+        <h1><span class="young">From the first tooth</span> <span class="grown">to a full new set.</span> <span class="place">Family dental clinic in Sector 11, Dwarka</span></h1>
+        <p class="lead">Dr. Komal Yadav and Dr. Jaiveer Yadav. Consultation ₹{clinic.consultationFee}. Open {clinic.hours.daysLabel}.</p>
         <div class="hero-row">
           <Picker />
-          <Image class="hero-photo" src={both} alt="Dr. Komal Yadav and Dr. Jaiveer Yadav at the clinic" widths={[440, 880]} sizes="27rem" quality={72} />
+          <Image class="hero-photo" src={both} alt="Dr. Komal Yadav and Dr. Jaiveer Yadav at the clinic" widths={[440, 720, 880]} sizes="(min-width: 60rem) 27rem, 100vw" quality={72} loading="eager" fetchpriority="high" />
         </div>
       </div>
     </div>
@@ -47,10 +50,28 @@ const questions = [
 
   <LifeLine />
 
-  <section class="band band-indigo" aria-labelledby="doctors-title">
+  <section class="band band-brand" aria-labelledby="doctors-title">
     <div class="wrap">
       <h2 id="doctors-title">Meet your dentists</h2>
       <Doctors />
+    </div>
+  </section>
+
+  <section class="band band-tint for-children" aria-labelledby="children-title">
+    <div class="wrap children">
+      <img src={childVisit} alt="Drawing of a dentist and a smiling child in a green dental chair" width="680" height="560" loading="lazy" />
+      <div>
+        <h2 id="children-title">Bringing your child?</h2>
+        <p class="lead">The first visit can be just a look around. Dr. Komal Yadav has a special interest in children's dentistry and takes it at your child's pace.</p>
+        <p class="actions"><a class="button" href={href('/kids-dentistry/')}>Children's dentistry</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-tint" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <h2 id="reviews-title">What patients say</h2>
+      <Reviews />
     </div>
   </section>
 
@@ -74,7 +95,7 @@ const questions = [
     </div>
   </section>
 
-  <section class="band band-aqua" aria-labelledby="visit-title">
+  <section class="band band-tint" aria-labelledby="visit-title">
     <div class="wrap">
       <h2 id="visit-title">Plan your visit</h2>
       <VisitFacts />
@@ -92,15 +113,16 @@ const questions = [
 </Base>
 
 <style>
-  .hero { background: var(--aqua); padding-block: 1.5rem 2.5rem; }
+  .hero { background: var(--tint); padding-block: 1.5rem 2.5rem; }
   .hero .wrap { position: relative; }
   .hero .rails { display: none; }
   h1 { display: grid; line-height: 0.95; }
   .young { font-size: clamp(2rem, 9vw, 4.2rem); font-weight: 350; font-stretch: 75%; letter-spacing: 0; }
   .grown { font-size: clamp(2.9rem, 13.5vw, 7.6rem); font-weight: 800; font-stretch: 125%; letter-spacing: -0.045em; line-height: 0.88; margin-top: 0.08em; }
-  .lead { margin-top: 1.4rem; }
-  .hero-row { margin-top: 2rem; }
-  .hero-photo { display: none; }
+  .place { margin-top: 1.1rem; font-size: clamp(1.4rem, 5.6vw, 2rem); font-weight: 650; font-stretch: 100%; letter-spacing: 0; line-height: 1.15; }
+  .lead { margin-top: 0.6rem; }
+  .hero-row { display: grid; gap: 1.75rem; margin-top: 1.25rem; }
+  .hero-photo { order: -1; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; border-radius: 0.5rem; }
   .rooms { display: grid; gap: 1.25rem; margin-block: 2rem 3rem; }
   .rooms img, .hygiene img { width: 100%; max-width: 640px; border-radius: 0.5rem; }
   .hygiene { display: grid; grid-auto-flow: column; grid-auto-columns: min(70vw, 22rem); gap: 1.25rem; margin-block: 1.25rem 1.5rem; margin-right: calc(-1 * var(--edge)); padding-right: var(--edge); overflow-x: auto; scroll-snap-type: x proximity; }
@@ -108,9 +130,13 @@ const questions = [
   .hygiene img { aspect-ratio: 3 / 2; object-fit: cover; }
   .hygiene p { margin-top: 0.6rem; font-weight: 600; }
   .more a { display: inline-block; padding-block: 0.6rem; font-weight: 650; }
-  .band-indigo h2 { margin-bottom: 2.5rem; }
+  .children { display: grid; gap: 2rem 4rem; align-items: center; }
+  .children img { width: min(100%, 34rem); }
+  .children .actions { margin-top: 1.5rem; }
+  .band-brand h2 { margin-bottom: 2.5rem; }
   .questions { display: grid; gap: 2rem; }
   @media (min-width: 48rem) {
+    .children { grid-template-columns: 1.1fr 1fr; }
     .rooms { grid-template-columns: 1fr 1fr; }
     .hygiene { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); margin-right: 0; padding-right: 0; overflow: visible; }
   }
@@ -118,8 +144,8 @@ const questions = [
     .hero { padding-block: 2.5rem 0; }
     .hero .rails { display: block; top: -2.5rem; bottom: 0; }
     .hero-text { padding-left: calc(var(--indent) + 1rem); padding-bottom: 4rem; }
-    .hero-row { display: grid; grid-template-columns: 1fr 27rem; gap: 3rem; margin-top: 2.5rem; align-items: start; }
-    .hero-photo { display: block; width: 100%; border-radius: 0.5rem; }
+    .hero-row { grid-template-columns: 1fr 27rem; gap: 3rem; margin-top: 2.5rem; align-items: start; }
+    .hero-photo { order: 0; aspect-ratio: auto; }
     .questions { grid-template-columns: 1fr 2fr; }
   }
 </style>

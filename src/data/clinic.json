@@ -7,12 +7,12 @@
     "postalCode": "110075"
   },
   "position": { "latitude": 28.58813, "longitude": 77.043488 },
-  "whatsapp": "918860133673",
+  "whatsapp": "919599642551",
   "phones": {
-    "main": { "label": "88601 33673", "number": "+918860133673" },
+    "main": { "label": "95996 42551", "number": "+919599642551" },
+    "second": { "label": "88601 33673", "number": "+918860133673" },
     "landline": { "label": "011 4359 6735", "number": "+911143596735" },
     "others": [
-      { "label": "95996 42551", "number": "+919599642551" },
       { "label": "98119 68562", "number": "+919811968562" }
     ]
   },
@@ -28,5 +28,6 @@
   },
   "consultationFee": 500,
   "payment": "UPI and cards accepted",
-  "parking": "Parking is available at the clinic"
+  "parking": "Parking is available at the clinic",
+  "googleListing": "https://maps.app.goo.gl/mw5jpnphAsJYiGzu6"
 }

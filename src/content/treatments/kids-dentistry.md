@@ -1,9 +1,9 @@
 ---
-name: "Kids' smiles"
-heading: "Kids' smiles"
+name: "Children's dentistry"
+heading: "Children's dentistry"
 title: "Children's Dentistry in Dwarka Sector 11 | Dwarka Dental"
 description: "Gentle dental care for children in Sector 11, Dwarka: first visits, check-ups, fillings and advice on brushing and food, with Dr. Komal Yadav."
-summary: "Children's dentistry, from the first tooth to the teenage years. Dr. Komal Yadav has a special interest in children's and preventive dentistry."
+summary: "For children from the first tooth to the teenage years. Dr. Komal Yadav has a special interest in children's and preventive dentistry."
 group: "Children"
 order: 1
 promoted: true

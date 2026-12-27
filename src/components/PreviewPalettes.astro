@@ -1,0 +1,47 @@
+---
+const palettes = [
+  { id: 'marigold', name: 'Marigold', tint: '#d5f2f2', action: '#ffc53d' },
+  { id: 'coral', name: 'Coral', tint: '#ebe6fb', action: '#ff8a70' },
+  { id: 'green', name: 'Clinic green', tint: '#e4f5d6', action: '#8fdc5a' },
+  { id: 'sunny', name: 'Sunny', tint: '#fff0c2', action: '#33229a' },
+  { id: 'clean', name: 'Clean white', tint: '#f3f5fc', action: '#00719a' },
+];
+---
+<div class="palettes" role="group" aria-label="Try a colour palette">
+  {palettes.map(({ id, name, tint, action }) => (
+    <button type="button" data-choose={id} aria-pressed="false">
+      <span class="swatch" style={`background:linear-gradient(90deg,${tint} 50%,${action} 50%)`}></span>{name}
+    </button>
+  ))}
+</div>
+<script is:inline>
+  (() => {
+    const buttons = [...document.querySelectorAll('[data-choose]')];
+    const ids = buttons.map((button) => button.dataset.choose);
+    const choose = (id) => {
+      document.documentElement.dataset.palette = id;
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.choose === id));
+    };
+    const wanted = [new URLSearchParams(location.search).get('palette'), sessionStorage.getItem('palette')].find((id) => ids.includes(id));
+    choose(wanted ?? ids[0]);
+    if (wanted) sessionStorage.setItem('palette', wanted);
+    for (const button of buttons) button.addEventListener('click', () => {
+      choose(button.dataset.choose);
+      sessionStorage.setItem('palette', button.dataset.choose);
+    });
+  })();
+</script>
+<style>
+  .palettes { display: flex; gap: 0.25rem; overflow-x: auto; padding: 0 var(--edge); background: var(--ink); scrollbar-width: none; }
+  @media (min-width: 60rem) { .palettes { justify-content: center; } }
+  button { display: flex; flex: none; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.7rem; border: 0; border-bottom: 3px solid transparent; background: none; color: #fff; font: inherit; font-size: 1rem; cursor: pointer; }
+  button[aria-pressed='true'] { border-color: #fff; font-weight: 700; }
+  button:focus-visible { outline-color: #fff; outline-offset: -4px; box-shadow: none; }
+  .swatch { width: 1.5rem; height: 1.5rem; border: 2px solid #fff; border-radius: 50%; }
+</style>
+<style is:global>
+  [data-palette='coral'] { --tint: #ebe6fb; --action: #ff8a70; --second: #d8507f; }
+  [data-palette='green'] { --tint: #e4f5d6; --action: #8fdc5a; --second: #2f9e44; }
+  [data-palette='sunny'] { --tint: #fff0c2; --action: #33229a; --action-text: #fff; }
+  [data-palette='clean'] { --tint: #f3f5fc; --action: #00719a; --action-text: #fff; }
+</style>

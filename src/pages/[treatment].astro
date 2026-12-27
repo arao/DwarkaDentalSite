@@ -1,10 +1,16 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import BookingActions from '../components/BookingActions.astro';
 import VisitFacts from '../components/VisitFacts.astro';
 import doctors from '../data/doctors.json';
+import komal from '../assets/photos/dr-komal-yadav.jpg';
+import jaiveer from '../assets/photos/dr-jaiveer-yadav.jpg';
+import brushing from '../assets/photos/child-brushing.jpg';
+import inChair from '../assets/photos/child-in-chair.jpg';
+import childVisit from '../assets/child-visit.svg?url';
 import { href, isPreview } from '../lib/links';
 import { breadcrumbSchema } from '../lib/schema';
 
@@ -18,16 +24,25 @@ export async function getStaticPaths() {
 
 const { entry, related } = Astro.props;
 const { name, heading, title, description, summary, drawing } = entry.data;
+const forChildren = entry.data.group === 'Children';
 const { Content } = await render(entry);
 const showFullText = Boolean(entry.body?.trim()) && (entry.data.approved || isPreview);
-const treating = entry.data.doctors.map((key) => doctors[key]);
-const message = `Hello Dwarka Dental, I would like to ask about ${name === "Kids' smiles" ? "children's dentistry" : name.toLowerCase()}.`;
+const photos = { komal, jaiveer };
+const treating = entry.data.doctors.map((key) => ({ ...doctors[key], photo: photos[key] }));
+const message = `Hello Dwarka Dental, I would like to ask about ${name.toLowerCase()}.`;
 const trail = [{ name: 'Home', path: '/' }, { name: 'Treatments', path: '/treatments/' }];
 ---
-<Base title={title} description={description} ground="aqua" schema={[breadcrumbSchema([...trail, { name, path: `/${entry.id}/` }])]}>
-  <PageHead heading={heading} lead={summary} trail={trail} drawing={drawing}>
+<Base title={title} description={description} ground="tint" forChildren={forChildren} schema={[breadcrumbSchema([...trail, { name, path: `/${entry.id}/` }])]}>
+  <PageHead heading={heading} lead={summary} trail={trail} drawing={forChildren ? undefined : drawing} art={forChildren ? childVisit : undefined}>
     <BookingActions message={message} />
   </PageHead>
+  {forChildren && (
+    <div class="wrap children-photos">
+      <Image src={inChair} alt="A smiling girl sitting in a dental chair" widths={[320, 640]} sizes="(min-width: 48rem) 28rem, 50vw" quality={74} />
+      <Image src={brushing} alt="A laughing girl brushing her teeth" widths={[320, 640]} sizes="(min-width: 48rem) 28rem, 50vw" quality={74} />
+      <p>Library photos, not our patients.</p>
+    </div>
+  )}
   <div class="wrap columns">
     <div class="prose">
       {showFullText ? <Content /> : (
@@ -37,20 +52,25 @@ const trail = [{ name: 'Home', path: '/' }, { name: 'Treatments', path: '/treatm
         </>
       )}
     </div>
-    <aside>
+    <aside class="treating">
       <h2>Who will treat you</h2>
       <ul>{treating.map((doctor) => (
-        <li><a href={href(`/${doctor.slug}/`)}>{doctor.name}</a><span>{doctor.role}</span></li>
+        <li><Image src={doctor.photo} alt="" widths={[320, 640]} sizes="20rem" quality={72} /><a href={href(`/${doctor.slug}/`)}>{doctor.name}</a><span>{doctor.role}</span></li>
       ))}</ul>
+    </aside>
+    <aside class="related">
       <h2>Related treatments</h2>
       <ul>{related.map((other) => <li><a href={href(`/${other.id}/`)}>{other.data.name}</a></li>)}</ul>
     </aside>
   </div>
-  <section class="band band-aqua" aria-labelledby="visit-title">
+  <section class="band band-tint" aria-labelledby="visit-title">
     <div class="wrap"><h2 id="visit-title">Plan your visit</h2><VisitFacts /></div>
   </section>
 </Base>
 <style>
+  .children-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 28rem)); gap: 0.75rem clamp(0.75rem, 2vw, 1.5rem); padding-top: clamp(2rem, 5vw, 4rem); }
+  .children-photos img { width: 100%; border-radius: 0.5rem; }
+  .children-photos p { grid-column: 1 / -1; font-size: 1rem; }
   .columns { display: grid; gap: 3rem 5rem; padding-block: clamp(2.5rem, 7vw, 5rem); }
   .prose > :global(h2:first-child) { margin-top: 0; }
   .prose :global(h3) { margin-top: 1.75rem; }
@@ -58,5 +78,13 @@ const trail = [{ name: 'Home', path: '/' }, { name: 'Treatments', path: '/treatm
   aside ul { margin-block: 0.6rem 2rem; }
   aside a { display: inline-block; padding-block: 0.55rem; font-weight: 600; font-size: 1.15rem; }
   aside span { display: block; margin-top: -0.4rem; }
-  @media (min-width: 60rem) { .columns { grid-template-columns: 40rem 1fr; } }
+  aside img { width: 100%; max-width: 20rem; margin-bottom: 0.4rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.5rem; }
+  .treating { order: -1; }
+  .treating ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.25rem; margin-bottom: 0; }
+  @media (min-width: 60rem) {
+    .columns { grid-template-columns: 40rem 1fr; grid-template-rows: auto 1fr; }
+    .prose { grid-row: span 2; }
+    .treating { order: 0; }
+    .treating ul { grid-template-columns: 1fr; }
+  }
 </style>
