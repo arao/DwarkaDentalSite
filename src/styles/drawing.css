@@ -5,10 +5,12 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    /* The build's CSS minifier folds a literal view() into the animation shorthand, which browsers reject. A variable stays separate. */
+    .drawing { --on-scroll: view(); }
     .drawing path {
       stroke-dasharray: 1 2;
       animation: draw linear both;
-      animation-timeline: view();
+      animation-timeline: var(--on-scroll);
       animation-range: entry 25% cover 48%;
     }
     @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

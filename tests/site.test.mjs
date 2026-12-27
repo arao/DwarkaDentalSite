@@ -67,6 +67,16 @@ for (const { label, site, base, preview } of builds) {
       }
     });
 
+    await t.test('draws the life line as the page scrolls', () => {
+      const inline = read('/').match(/<style\b[\s\S]*?<\/style>/g) ?? [];
+      const files = readdirSync(join(out, '_astro')).filter((file) => file.endsWith('.css'))
+        .map((file) => readFileSync(join(out, '_astro', file), 'utf8'));
+      const css = [...inline, ...files].join('\n');
+      assert.match(css, /animation-timeline:/);
+      assert.doesNotMatch(css, /animation:[^;}]*view\(/, 'browsers reject view() inside the animation shorthand');
+      assert.doesNotMatch(css, /\.life(\[[^\]]*\])?\{[^}]*overflow:hidden/, 'overflow:hidden stops the drawings following the page scroll');
+    });
+
     await t.test('is hidden from search engines only while in preview', () => {
       for (const { file, html } of fullPages) {
         const hidden = html.includes('name="robots" content="noindex"');
