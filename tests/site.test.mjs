@@ -151,7 +151,8 @@ for (const { label, site, base, preview } of builds) {
         assert.ok(!html.includes('AggregateRating') && !html.includes('"Review"'), file);
       }
       assert.doesNotMatch(visibleText(read('/dr-komal-yadav/')), /specialist/i);
-      assert.match(visibleText(read('/dr-jaiveer-yadav/')), /Reader \(Associate Professor\)/);
+      assert.match(visibleText(read('/dr-jaiveer-yadav/')), /Professor, SGT University/);
+      for (const { file, html } of fullPages) assert.doesNotMatch(visibleText(html), /associate professor|\breader\b|visiting (doctor|specialist|dentist)/i, file);
     });
   });
 }
