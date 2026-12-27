@@ -23,7 +23,7 @@
     "closedLabel": "Monday closed",
     "sessions": [
       { "name": "Morning", "opens": "10:00", "closes": "14:00", "label": "10 AM to 2 PM" },
-      { "name": "Evening", "opens": "17:00", "closes": "21:00", "label": "5 PM to 9 PM" }
+      { "name": "Evening", "opens": "16:30", "closes": "20:30", "label": "4:30 PM to 8:30 PM" }
     ]
   },
   "consultationFee": 500,

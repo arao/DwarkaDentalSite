@@ -6,7 +6,7 @@ import logo from '../assets/logo-mark.svg?url';
 import logoWhite from '../assets/logo-mark-white.svg?url';
 import clinic from '../data/clinic.json';
 import doctors from '../data/doctors.json';
-import { defaultMessage, href, isPreview, mapHref, telHref, whatsappTo } from '../lib/links';
+import { defaultMessage, hoursText, href, isPreview, mapHref, telHref, whatsappTo } from '../lib/links';
 import { clinicSchema } from '../lib/schema';
 import PreviewPalettes from '../components/PreviewPalettes.astro';
 
@@ -82,7 +82,7 @@ const { main } = clinic.phones;
         <address>
           <p>{clinic.address.street}, {clinic.address.city} {clinic.address.postalCode}</p>
           <p><a href={mapHref}>Open in Google Maps</a></p>
-          <p>{clinic.hours.daysLabel}, {clinic.hours.sessions.map(({ label }) => label).join(' and ')}. {clinic.hours.closedLabel}.</p>
+          <p>{hoursText}. {clinic.hours.closedLabel}.</p>
         </address>
         <ul>
           <li><a href={telHref(main.number)}>{main.label}</a></li>

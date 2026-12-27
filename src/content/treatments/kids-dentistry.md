@@ -56,4 +56,4 @@ Often, yes. It depends on how deep the cavity is and how soon the tooth will fal
 
 ### A tooth has been knocked out. What now?
 
-Come straight away. For an adult tooth, hold it by the crown, keep it in milk and do not scrub it. Do not push a milk tooth back in.
+Call Dr. Jaiveer Yadav on [95996 42551](tel:+919599642551) straight away, even if the clinic is closed. For an adult tooth, hold it by the crown, keep it in milk and do not scrub it. Do not push a milk tooth back in.

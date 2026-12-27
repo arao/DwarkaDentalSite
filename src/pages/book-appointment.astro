@@ -4,13 +4,13 @@ import PageHead from '../components/PageHead.astro';
 import BookingActions from '../components/BookingActions.astro';
 import VisitFacts from '../components/VisitFacts.astro';
 import clinic from '../data/clinic.json';
-import { defaultMessage } from '../lib/links';
+import { defaultMessage, hoursText } from '../lib/links';
 import { breadcrumbSchema } from '../lib/schema';
 const who = ['Myself', 'My child', 'A parent or grandparent', 'Someone else'];
 const reasons = ['Check-up', 'Tooth pain', "Child's visit", 'Missing tooth or implant', 'Root canal', 'Braces or aligners', 'Gums', 'Smile, whitening or veneers', 'Wisdom tooth', 'Something else'];
 ---
-<Base title="Book a Dentist Appointment in Dwarka | Dwarka Dental" description="Book a visit to Dwarka Dental, Sector 11, by WhatsApp or phone. Tuesday to Sunday, 10 AM to 2 PM and 5 PM to 9 PM. Consultation ₹500." ground="tint" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book', path: '/book-appointment/' }])]}>
-  <PageHead heading="Book an appointment" lead={`Message or call us. We are open ${clinic.hours.daysLabel}, ${clinic.hours.sessions.map(({ label }) => label).join(' and ')}.`}>
+<Base title="Book a Dentist Appointment in Dwarka | Dwarka Dental" description={`Book a visit to Dwarka Dental, Sector 11, by WhatsApp or phone. ${hoursText}. Consultation ₹${clinic.consultationFee}.`} ground="tint" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book', path: '/book-appointment/' }])]}>
+  <PageHead heading="Book an appointment" lead={`Message or call us. We are open ${hoursText}.`}>
     <BookingActions message={defaultMessage} />
   </PageHead>
   <div class="wrap band">

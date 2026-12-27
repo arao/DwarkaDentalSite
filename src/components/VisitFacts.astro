@@ -1,15 +1,15 @@
 ---
 import clinic from '../data/clinic.json';
-import { href, mapHref } from '../lib/links';
+import { href, mapHref, telHref } from '../lib/links';
 interface Props { bookButton?: boolean }
 const { bookButton = true } = Astro.props;
 ---
 <dl class="facts">
   <div class="fee"><dt>Consultation</dt><dd>₹{clinic.consultationFee}</dd></div>
   <div><dt>Open</dt><dd>{clinic.hours.daysLabel}<br />{clinic.hours.sessions.map(({ label }) => <>{label}<br /></>)}{clinic.hours.closedLabel}</dd></div>
+  <div><dt>Emergency</dt><dd>Call Dr. Jaiveer Yadav, even when the clinic is closed<br /><a href={telHref(clinic.phones.main.number)}>{clinic.phones.main.label}</a></dd></div>
   <div><dt>Address</dt><dd>{clinic.address.street}, {clinic.address.city} {clinic.address.postalCode}<br /><a href={mapHref}>Open in Google Maps</a></dd></div>
-  <div><dt>Payment</dt><dd>{clinic.payment}</dd></div>
-  <div><dt>Parking</dt><dd>{clinic.parking}</dd></div>
+  <div><dt>Payment and parking</dt><dd>{clinic.payment}<br />{clinic.parking}</dd></div>
 </dl>
 {bookButton && <div class="actions"><a class="button" href={href('/book-appointment/')}>Book an appointment</a></div>}
 <style>

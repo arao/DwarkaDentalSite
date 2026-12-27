@@ -97,6 +97,15 @@ for (const { label, site, base, preview } of builds) {
       }
     });
 
+    await t.test('gives the clinic hours and the emergency number', () => {
+      for (const { file, html } of fullPages) {
+        assert.match(visibleText(html), /10\sAM to 2\sPM and 4:30\sPM to 8:30\sPM/, file);
+        assert.doesNotMatch(html, /\b[59]\sPM/, file);
+        assert.ok(html.includes('"opens":"16:30","closes":"20:30"'), file);
+      }
+      for (const path of ['/', '/book-appointment/', '/contact-us/', '/root-canal-treatment/']) assert.match(visibleText(read(path)), /Emergency\s+Call Dr\. Jaiveer Yadav/, path);
+    });
+
     await t.test('sends calls and WhatsApp to the main number', () => {
       for (const { file, html } of fullPages) {
         assert.ok(html.includes('tel:+919599642551') && html.includes('wa.me/919599642551'), file);
