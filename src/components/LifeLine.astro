@@ -1,0 +1,78 @@
+---
+import Drawing from './Drawing.astro';
+import { href } from '../lib/links';
+import logo from '../assets/logo-mark.svg?url';
+
+const stages = [
+  { name: 'First tooth', drawing: 'milkTooth', width: 75, weight: 400,
+    text: 'Bring your child in when the first tooth appears, or by the first birthday. The visit is short: a look, a chat, and brushing advice for you. Dr. Komal Yadav sees our youngest patients.',
+    links: [['/kids-dentistry/', "Kids' smiles"]] },
+  { name: 'School years', drawing: 'toothbrush', width: 85, weight: 480,
+    text: 'Regular check-ups with Dr. Komal catch a cavity while it is small. When one does need treatment, a filling repairs the tooth.',
+    links: [['/dental-filling/', 'Fillings']] },
+  { name: 'Teens', drawing: 'braces', width: 95, weight: 560,
+    text: 'Most adult teeth are in, so this is a common time to straighten them. Choose from braces, lingual braces behind the teeth, or clear aligners.',
+    links: [['/orthodontics-treatment/', 'Braces and aligners']] },
+  { name: 'Grown up', drawing: 'rootCanal', width: 105, weight: 640,
+    text: 'A deep cavity, a wisdom tooth with no room, gums that bleed. A root canal can save a tooth that would otherwise have to come out.',
+    links: [['/root-canal-treatment/', 'Root canal treatment'], ['/wisdom-tooth-warning-signs-and-removal/', 'Wisdom teeth'], ['/gum-disease/', 'Gum care']] },
+  { name: 'Your smile', drawing: 'smile', width: 115, weight: 720,
+    text: 'Stained, chipped or uneven teeth you would like to change. Whitening, veneers and bonding are planned around your own face.',
+    links: [['/smile-designing/', 'Smile designing'], ['/teeth-whitening/', 'Whitening'], ['/cosmetic-dentistry/', 'Veneers and bonding']] },
+  { name: 'New teeth', drawing: 'implant', width: 125, weight: 800,
+    text: 'One missing tooth or all of them. Dr. Jaiveer Yadav replaces teeth with implants, crowns, bridges and dentures that clip onto implants. Implants suit adults of any age, not only older people.',
+    links: [['/dental-implants/', 'Dental implants'], ['/dental-crown-bridges/', 'Crowns and bridges'], ['/full-mouth-rehabilitation/', 'Full mouth rehabilitation']] },
+];
+---
+<section class="life" aria-labelledby="life-title">
+  <div class="wrap">
+    <h2 id="life-title" class="visually-hidden">Dental care at every age</h2>
+    <div class="start"><div class="rails"></div></div>
+    <ol>
+      {stages.map(({ name, drawing, width, weight, text, links }, index) => (
+        <li class="stage">
+          <div class="rails"></div>
+          <Drawing name={drawing} />
+          <div class="text">
+            <h3 style={`font-stretch:${width}%;font-weight:${weight}`}><span>{index + 1}</span> {name}</h3>
+            <p>{text}</p>
+            <ul>{links.map(([path, label]) => <li><a href={href(path)}>{label}</a></li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="join">
+      <svg class="drawing" viewBox="0 0 400 335" aria-hidden="true">
+        <path class="cyan" d="M45 0C45 74 345 -20 345 170" pathLength="1" />
+        <path class="indigo" d="M25 0C25 110 134 40 134 170" pathLength="1" />
+        <image href={logo} x="110" y="70" width="259" height="263" />
+      </svg>
+      <p class="join-text">Two dentists, one family clinic.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .life { background: var(--aqua); padding-bottom: clamp(5rem, 12vw, 8rem); overflow: hidden; }
+  .start { position: relative; height: 2.5rem; }
+  .start .rails { inset-block: 0; }
+  .start .rails::before, .start .rails::after { border-radius: 1rem 1rem 0 0; }
+  .stage { position: relative; }
+  .stage > .rails { top: calc(var(--drawing) * 0.9 - 1px); bottom: 0; }
+  .stage :global(.drawing) { position: relative; }
+  .text { padding: 0.25rem 0 2.5rem var(--indent); max-width: 40rem; }
+  h3 { font-size: clamp(2.3rem, 10vw, 4rem); letter-spacing: -0.015em; }
+  h3 span { color: var(--indigo); font-variant-numeric: lining-nums; margin-right: 0.15em; }
+  .text p { margin-top: 0.75rem; font-size: 1.2rem; }
+  .text ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 0.5rem; }
+  .text ul a { display: inline-block; padding-block: 0.6rem; font-weight: 650; }
+  .join .drawing { aspect-ratio: 400 / 335; height: auto; }
+  .join-text { margin-top: 1.5rem; padding-left: var(--indent); font-size: 1.6rem; font-weight: 700; color: var(--indigo); }
+  @media (min-width: 60rem) {
+    .start { height: 0; }
+    .stage { display: grid; grid-template-columns: var(--drawing) 1fr; column-gap: 4rem; align-items: center; }
+    .text { padding: 0; }
+    .join { display: grid; grid-template-columns: var(--drawing) 1fr; column-gap: 4rem; align-items: center; }
+    .join-text { margin: 0; padding: 0; font-size: 2.2rem; }
+  }
+</style>

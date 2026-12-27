@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import doctors from '../data/doctors.json';
+import komal from '../assets/photos/dr-komal-yadav.jpg';
+import jaiveer from '../assets/photos/dr-jaiveer-yadav.jpg';
+import { href } from '../lib/links';
+const cards = [
+  { doctor: doctors.komal, photo: komal, line: 'Gentle, child-friendly care, and advice on stopping problems before they start.' },
+  { doctor: doctors.jaiveer, photo: jaiveer, line: 'Restores and replaces teeth, and teaches dentists at SGT University.' },
+];
+---
+<ul class="doctors">
+  {cards.map(({ doctor, photo, line }) => (
+    <li>
+      <Image src={photo} alt={`${doctor.name} at the clinic`} widths={[360, 640, 1120]} sizes="(min-width: 60rem) 35rem, 100vw" quality={72} />
+      <h3>{doctor.name}</h3>
+      <p class="role">{doctor.role}{'post' in doctor && <>. {doctor.post}</>}</p>
+      <p>{doctor.focus}. {line}</p>
+      <p><a href={href(`/${doctor.slug}/`)}>About {doctor.name}</a></p>
+    </li>
+  ))}
+</ul>
+<style>
+  .doctors { display: grid; gap: 3rem 2.5rem; }
+  img { width: 100%; max-width: 640px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.5rem; }
+  h3 { margin-top: 1.25rem; font-size: 1.9rem; }
+  .role { font-weight: 650; }
+  p { max-width: 34rem; }
+  p + p { margin-top: 0.4rem; }
+  a { display: inline-block; padding-block: 0.6rem; font-weight: 650; }
+  @media (min-width: 48rem) { .doctors { grid-template-columns: 1fr 1fr; } }
+</style>

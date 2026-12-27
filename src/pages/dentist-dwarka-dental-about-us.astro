@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Doctors from '../components/Doctors.astro';
+import VisitFacts from '../components/VisitFacts.astro';
+import { breadcrumbSchema } from '../lib/schema';
+---
+<Base title="Our Dentists in Dwarka Sector 11 | Dwarka Dental" description="Meet Dr. Komal Yadav and Dr. Jaiveer Yadav, the dentists at Dwarka Dental in Sunview Apartments, Sector 11, Dwarka, New Delhi." ground="aqua" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Our dentists', path: '/dentist-dwarka-dental-about-us/' }])]}>
+  <PageHead heading="Our dentists" lead="Dr. Komal Yadav has a special interest in children's teeth. Dr. Jaiveer Yadav replaces teeth that are lost. Both treat patients of every age in between." />
+  <section class="band band-indigo" aria-label="The dentists"><div class="wrap"><Doctors /></div></section>
+  <section class="band band-aqua" aria-labelledby="visit-title"><div class="wrap"><h2 id="visit-title">Plan your visit</h2><VisitFacts /></div></section>
+</Base>

@@ -1,0 +1,15 @@
+---
+import DoctorPage from '../components/DoctorPage.astro';
+import doctors from '../data/doctors.json';
+import photo from '../assets/photos/dr-komal-yadav.jpg';
+import second from '../assets/photos/dr-komal-operatory.jpg';
+import { href } from '../lib/links';
+---
+<DoctorPage doctor={doctors.komal} photo={photo} second={second} secondAlt="Dr. Komal Yadav outside a treatment room"
+  title="Dr. Komal Yadav, Dental Surgeon in Dwarka | Dwarka Dental"
+  description="Dr. Komal Yadav, BDS, founder of Dwarka Dental in Sector 11, Dwarka. Special interest in children's and preventive dentistry. In practice since 2018.">
+  <p>Dr. Komal founded the clinic to be a place where children feel welcome. Her work centres on preventing problems, finding them early, and caring for children's teeth as they grow.</p>
+  <p>She believes every child deserves a comfortable time at the dentist, and takes time to explain care at home to parents.</p>
+  <p>Her motto is "Creating Healthy Smiles, Building Happy Generations."</p>
+  <p>Read about <a href={href('/kids-dentistry/')}>children's dentistry at the clinic</a>.</p>
+</DoctorPage>

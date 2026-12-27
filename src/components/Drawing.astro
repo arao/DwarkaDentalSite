@@ -1,0 +1,9 @@
+---
+import { drawings } from '../data/drawings.js';
+interface Props { name: string }
+const { indigo, cyan, title } = drawings[Astro.props.name as keyof typeof drawings];
+---
+<svg class="drawing" viewBox="0 0 400 360" role="img" aria-label={title}>
+  {cyan.map((d) => <path class="cyan" d={d} pathLength="1" />)}
+  {indigo.map((d) => <path class="indigo" d={d} pathLength="1" />)}
+</svg>

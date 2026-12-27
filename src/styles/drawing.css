@@ -1,0 +1,25 @@
+.drawing { width: var(--drawing); overflow: visible; }
+.drawing path { fill: none; stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; }
+.drawing .indigo { stroke: var(--indigo); }
+.drawing .cyan { stroke: var(--cyan); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .drawing path {
+      stroke-dasharray: 1 2;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 25% cover 48%;
+    }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  }
+}
+
+.rails { position: absolute; left: 0; width: var(--drawing); pointer-events: none; }
+.rails::before, .rails::after { content: ''; position: absolute; inset-block: 0; width: var(--line); transform: translateX(-50%); }
+.rails::before { left: var(--rail-indigo); background: var(--indigo); }
+.rails::after { left: var(--rail-cyan); background: var(--cyan); }
+
+@media (min-width: 60rem) {
+  :root { --drawing: 30rem; }
+}

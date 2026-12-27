@@ -1,0 +1,73 @@
+---
+import { href, whatsappTo } from '../lib/links';
+const choices = [
+  { label: 'Tooth pain', path: '/root-canal-treatment/', link: 'About root canal treatment', answer: 'Pain that lingers after hot or cold, or wakes you at night, can mean the nerve is affected. A check and an X-ray show whether a filling is enough or the tooth needs a root canal.', topic: 'tooth pain' },
+  { label: 'My child', path: '/kids-dentistry/', link: "About kids' smiles", answer: 'From the first tooth to the teenage years. Dr. Komal Yadav has a special interest in children\'s dentistry and keeps the first visit short and gentle.', topic: 'my child' },
+  { label: 'Missing tooth', path: '/dental-implants/', link: 'About dental implants', answer: 'An implant, a bridge or a denture can fill the gap. Dr. Jaiveer Yadav, a prosthodontist, will explain which ones suit your mouth.', topic: 'a missing tooth' },
+  { label: 'Crooked teeth', path: '/orthodontics-treatment/', link: 'About braces and aligners', answer: 'Braces, lingual braces behind the teeth, or clear aligners. The first visit is to see which of them can move your teeth where they need to go.', topic: 'crooked teeth' },
+  { label: 'Bleeding gums', path: '/gum-disease/', link: 'About gum care', answer: 'Gums that bleed when you brush are often inflamed. Cleaning above and below the gum line is usually the first step.', topic: 'bleeding gums' },
+  { label: 'Smile makeover', path: '/smile-designing/', link: 'About smile designing', answer: 'Shape, shade and spacing are planned together before anything is done to your teeth.', topic: 'a smile makeover' },
+  { label: 'Just a check-up', path: '/book-appointment/', link: 'Book a check-up', answer: 'Good idea. Pick a day and tell us who is coming.', topic: 'a check-up' },
+];
+---
+<div class="picker">
+  <h2 id="picker-title">What do you need help with?</h2>
+  <ul aria-labelledby="picker-title">
+    {choices.map(({ label, path }, index) => (
+      <li><a href={href(path)} data-answer={`answer-${index}`}>{label}</a></li>
+    ))}
+  </ul>
+  <div class="answers">
+    {choices.map(({ path, link, answer, topic }, index) => (
+      <div id={`answer-${index}`} class="answer" hidden>
+        <p>{answer}</p>
+        <div class="actions">
+          <a class="button" href={whatsappTo(`Hello Dwarka Dental, I need help with ${topic}.`)}>Ask on WhatsApp</a>
+          <a class="button button-quiet" href={href(path)}>{link}</a>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const picker = document.querySelector('.picker')!;
+  const links = [...picker.querySelectorAll<HTMLAnchorElement>('[data-answer]')];
+
+  const show = (chosen: HTMLAnchorElement | null) => {
+    for (const link of links) {
+      const open = link === chosen;
+      link.setAttribute('aria-expanded', String(open));
+      document.getElementById(link.dataset.answer!)!.hidden = !open;
+    }
+  };
+
+  for (const link of links) {
+    link.setAttribute('role', 'button');
+    link.setAttribute('aria-controls', link.dataset.answer!);
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      show(link.getAttribute('aria-expanded') === 'true' ? null : link);
+    });
+    link.addEventListener('keydown', (event) => {
+      if (event.key !== ' ') return;
+      event.preventDefault();
+      link.click();
+    });
+  }
+  show(null);
+</script>
+
+<style>
+  h2 { font-size: 1.4rem; letter-spacing: 0; }
+  ul { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  li a {
+    display: flex; align-items: center; min-height: 3rem; padding: 0.4rem 1.1rem 0.3rem;
+    border: 2px solid var(--indigo); border-radius: 1.5rem; background: var(--white);
+    font-size: 1.15rem; font-weight: 600; text-decoration: none;
+  }
+  li a:hover, li a[aria-expanded='true'] { background: var(--indigo); color: var(--white); }
+  .answer { margin-top: 1.5rem; max-width: 34rem; }
+  .answer p { margin-bottom: 1rem; font-size: 1.25rem; line-height: 1.4; }
+</style>

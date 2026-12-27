@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+
+const requiredPages = [
+  '/', '/treatments/', '/dental-implants/', '/root-canal-treatment/', '/dental-filling/', '/dental-crown-bridges/',
+  '/gum-disease/', '/gum-depigmentation/', '/cosmetic-dentistry/', '/smile-designing/', '/orthodontics-treatment/',
+  '/full-mouth-rehabilitation/', '/maxillofacial-surgery/', '/teeth-whitening/', '/wisdom-tooth-warning-signs-and-removal/',
+  '/dentist-dwarka-dental-about-us/', '/book-appointment/', '/contact-us/', '/gallery/', '/kids-dentistry/',
+  '/dr-jaiveer-yadav/', '/dr-komal-yadav/', '/privacy/', '/blog/', '/contact/',
+];
+const redirects = { '/blog/': '/treatments/', '/contact/': '/contact-us/' };
+const builds = [
+  { label: 'preview', site: 'https://arao.github.io', base: '/dwarka-dental', preview: true },
+  { label: 'live', site: 'https://dwarkadental.in', base: '', preview: false },
+];
+const draftOnlyText = 'Use a rice-grain smear of fluoride toothpaste';
+
+const first = (html, pattern) => html.match(pattern)?.[1];
+const visibleText = (html) => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+
+for (const { label, site, base, preview } of builds) {
+  test(`${label} build`, async (t) => {
+    const out = join(import.meta.dirname, '..', '.check', label);
+    rmSync(out, { recursive: true, force: true });
+    execFileSync('npx', ['astro', 'build', '--outDir', out], {
+      env: { ...process.env, SITE_URL: site, BASE_PATH: base || '/' }, stdio: 'pipe',
+    });
+    const read = (path) => readFileSync(join(out, path, 'index.html'), 'utf8');
+    const pages = readdirSync(out, { recursive: true }).filter((file) => file.endsWith('.html'))
+      .map((file) => ({ file, html: readFileSync(join(out, file), 'utf8') }));
+    const fullPages = pages.filter(({ html }) => !html.includes('http-equiv="refresh"'));
+
+    await t.test('has every planned address', () => {
+      for (const path of requiredPages) assert.ok(existsSync(join(out, path, 'index.html')), path);
+    });
+
+    await t.test('sends old addresses to the right place', () => {
+      for (const [from, to] of Object.entries(redirects)) assert.ok(read(from).includes(`url=${base}${to}`), from);
+    });
+
+    await t.test('gives each page one main heading and its own title and description', () => {
+      const titles = new Set();
+      const descriptions = new Set();
+      for (const { file, html } of fullPages) {
+        assert.equal(html.match(/<h1[\s>]/g)?.length, 1, file);
+        titles.add(first(html, /<title>([^<]+)/));
+        const description = first(html, /name="description" content="([^"]+)/);
+        assert.ok(description.length <= 175, `${file}: description is ${description.length}`);
+        descriptions.add(description);
+      }
+      assert.equal(titles.size, fullPages.length);
+      assert.equal(descriptions.size, fullPages.length);
+    });
+
+    await t.test('has no broken internal link or missing file', () => {
+      for (const { file, html } of pages) {
+        const targets = [...html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map((match) => match[1])
+          .concat([...html.matchAll(/srcset="([^"]+)"/g)].flatMap((match) => match[1].split(', ').map((part) => part.split(' ')[0])));
+        for (const target of targets) {
+          assert.ok(target.startsWith(`${base}/`), `${file}: ${target} is outside the site`);
+          const local = join(out, target.slice(base.length).split('#')[0]);
+          assert.ok(existsSync(target.endsWith('/') ? join(local, 'index.html') : local), `${file}: ${target}`);
+        }
+      }
+    });
+
+    await t.test('is hidden from search engines only while in preview', () => {
+      for (const { file, html } of fullPages) {
+        const hidden = html.includes('name="robots" content="noindex"');
+        assert.equal(hidden, preview || file === '404.html', file);
+        assert.equal(html.includes('Draft for review'), preview, file);
+      }
+    });
+
+    await t.test('publishes unapproved text only in preview', () => {
+      assert.equal(read('/kids-dentistry/').includes(draftOnlyText), preview);
+    });
+
+    await t.test('gives search engines readable clinic details', () => {
+      for (const { file, html } of fullPages) {
+        const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+        const clinic = blocks.find((block) => block['@type'] === 'Dentist');
+        assert.equal(clinic.address.postalCode, '110075', file);
+        assert.equal(clinic.makesOffer.price, 500, file);
+        assert.ok(clinic.url.startsWith(`${site}${base}/`), clinic.url);
+      }
+    });
+
+    await t.test('stays within the dental council rules', () => {
+      for (const { file, html } of fullPages) {
+        const text = visibleText(html);
+        assert.doesNotMatch(text, /\b(best|painless|guaranteed?|no\. ?1|number one|testimonials?|pediatric dentist|paediatric dentist)\b/i, file);
+        assert.ok(text.includes('HN008350') && text.includes('A-9169'), `${file}: registration numbers`);
+        assert.ok(!html.includes('AggregateRating') && !html.includes('"Review"'), file);
+      }
+      assert.doesNotMatch(visibleText(read('/dr-komal-yadav/')), /specialist/i);
+      assert.match(visibleText(read('/dr-jaiveer-yadav/')), /Reader \(Associate Professor\)/);
+    });
+  });
+}

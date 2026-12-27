@@ -1,0 +1,141 @@
+---
+import '../styles/global.css';
+import '../styles/drawing.css';
+import fontUrl from '@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2?url';
+import logo from '../assets/logo-mark.svg?url';
+import logoWhite from '../assets/logo-mark-white.svg?url';
+import clinic from '../data/clinic.json';
+import doctors from '../data/doctors.json';
+import { defaultMessage, href, isPreview, mapHref, telHref, whatsappTo } from '../lib/links';
+import { clinicSchema } from '../lib/schema';
+
+interface Props { title: string; description: string; schema?: object[]; ground?: 'aqua' | 'white'; index?: boolean }
+const { title, description, schema = [], ground = 'white', index = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL(href('/og.png'), Astro.site).href;
+const nav = [
+  { label: 'Treatments', path: '/treatments/' },
+  { label: 'Our dentists', path: '/dentist-dwarka-dental-about-us/' },
+  { label: 'Clinic photos', path: '/gallery/' },
+  { label: 'Find us', path: '/contact-us/' },
+  { label: 'Book', path: '/book-appointment/' },
+];
+const { main } = clinic.phones;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {(isPreview || !index) && <meta name="robots" content="noindex" />}
+    {index && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={clinic.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#d5f2f2" />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={href('/sitemap-index.xml')} />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    {[clinicSchema(), ...schema].map((data) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    {isPreview && <p class="draft">Draft for review. The doctors have not checked the treatment text yet.</p>}
+    <header class:list={['site-header', `band-${ground}`]}>
+      <div class="wrap">
+        <a class="brand" href={href('/')}>
+          <img src={logo} alt="" width="48" height="49" />
+          <span>{clinic.name}</span>
+        </a>
+        <nav class="nav-wide" aria-label="Main">
+          {nav.map(({ label, path }) => <a href={href(path)}>{label}</a>)}
+        </nav>
+        <a class="button call" href={telHref(main.number)}>Call<span class="number">&nbsp;{main.label}</span></a>
+        <details class="nav-small">
+          <summary>Menu</summary>
+          <nav aria-label="Main">
+            {nav.map(({ label, path }) => <a href={href(path)}>{label}</a>)}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="content"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <img src={logoWhite} alt="" width="72" height="73" loading="lazy" />
+          <p class="footer-name">{clinic.name}</p>
+          <p>{clinic.tagline}</p>
+        </div>
+        <address>
+          <p>{clinic.address.street}, {clinic.address.city} {clinic.address.postalCode}</p>
+          <p><a href={mapHref}>Open in Google Maps</a></p>
+          <p>{clinic.hours.daysLabel}, {clinic.hours.sessions.map(({ label }) => label).join(' and ')}. {clinic.hours.closedLabel}.</p>
+        </address>
+        <ul>
+          <li><a href={telHref(main.number)}>{main.label}</a></li>
+          <li><a href={telHref(clinic.phones.landline.number)}>{clinic.phones.landline.label}</a></li>
+          <li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li>
+          <li><a href={href('/privacy/')}>Privacy</a></li>
+        </ul>
+        <p class="registrations">
+          {Object.values(doctors).map(({ name, registration }) => (
+            <span>{name}: registration {registration.number}, {registration.council}</span>
+          ))}
+        </p>
+      </div>
+    </footer>
+    <div class="bottom-bar">
+      <a href={telHref(main.number)}>Call</a>
+      <a href={whatsappTo(defaultMessage)}>WhatsApp</a>
+    </div>
+  </body>
+</html>
+
+<style>
+  .draft { padding: 0.4rem var(--edge); background: var(--ink); color: var(--white); font-size: 0.95rem; text-align: center; }
+  .site-header .wrap { display: flex; align-items: center; gap: 0.75rem; padding-block: 0.75rem; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; font-size: 1.3rem; font-weight: 700; line-height: 1; text-decoration: none; }
+  .brand span { padding-top: 0.2em; }
+  .nav-wide { display: none; gap: 1.6rem; }
+  .nav-wide a { padding-block: 0.6rem; font-weight: 550; text-decoration: none; }
+  .nav-wide a:hover { text-decoration: underline; }
+  .call .number { display: none; }
+  .nav-small { position: relative; }
+  .nav-small summary { display: flex; align-items: center; min-height: 3rem; padding-inline: 0.5rem; font-weight: 650; color: var(--indigo); cursor: pointer; list-style: none; }
+  .nav-small summary::-webkit-details-marker { display: none; }
+  .nav-small nav { position: absolute; right: 0; z-index: 5; width: 14rem; padding: 0.75rem; border-radius: 0.5rem; background: var(--indigo); }
+  .nav-small nav a { display: block; padding: 0.65rem 0.75rem; color: var(--white); font-size: 1.2rem; text-decoration: none; }
+  footer { padding-block: 4rem 7rem; background: var(--ink); color: var(--white); }
+  footer .wrap { display: grid; gap: 2rem; }
+  footer a { display: inline-block; padding-block: 0.6rem; color: var(--white); }
+  address { font-style: normal; max-width: 24rem; }
+  address p + p { margin-top: 0.4rem; }
+  .footer-name { margin-top: 1rem; font-size: 1.5rem; font-weight: 700; }
+  .registrations { font-size: 1rem; }
+  .registrations span { display: block; }
+  .bottom-bar { position: fixed; inset: auto 0 0; z-index: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--white); border-top: 1px solid var(--white); padding-bottom: env(safe-area-inset-bottom); }
+  .bottom-bar a { display: grid; place-items: center; min-height: 3.5rem; background: var(--indigo); color: var(--white); font-size: 1.2rem; font-weight: 650; text-decoration: none; }
+  .bottom-bar a + a { background: var(--ink); }
+  .bottom-bar a:focus-visible { outline-color: var(--white); outline-offset: -6px; box-shadow: none; }
+  @media (min-width: 60rem) {
+    .nav-wide { display: flex; }
+    .site-header .brand img { width: 4rem; height: auto; margin-left: 0.6rem; }
+    .nav-small, .bottom-bar { display: none; }
+    .call { margin-left: 1rem; }
+    .call .number { display: inline; }
+    footer { padding-block: 4rem; }
+    footer .wrap { grid-template-columns: 1.1fr 1.4fr 1fr; }
+    .registrations { grid-column: 1 / -1; }
+  }
+</style>

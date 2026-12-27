@@ -1,0 +1,9 @@
+---
+import clinic from '../data/clinic.json';
+import { telHref, whatsappTo } from '../lib/links';
+interface Props { message: string }
+---
+<div class="actions">
+  <a class="button" href={whatsappTo(Astro.props.message)}>WhatsApp the clinic</a>
+  <a class="button button-quiet" href={telHref(clinic.phones.main.number)}>Call {clinic.phones.main.label}</a>
+</div>

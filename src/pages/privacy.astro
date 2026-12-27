@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import clinic from '../data/clinic.json';
+---
+<Base title="Privacy | Dwarka Dental" description="What happens to the details you type on the Dwarka Dental website, and what does not. The booking form only opens WhatsApp on your phone." ground="aqua">
+  <PageHead heading="Privacy" lead="This website does not store anything you type." />
+  <div class="wrap band prose">
+    <h2>The booking form</h2>
+    <p>The form writes a WhatsApp message for you. Nothing is sent until you press send in WhatsApp. From then on, WhatsApp's own privacy policy applies, and the clinic uses your message only to arrange your visit.</p>
+    <h2>Cookies and tracking</h2>
+    <p>This website sets no cookies and does not track you.</p>
+    <h2>Questions</h2>
+    <p>Write to <a href={`mailto:${clinic.email}`}>{clinic.email}</a>.</p>
+  </div>
+</Base>

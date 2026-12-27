@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Picker from '../components/Picker.astro';
+import LifeLine from '../components/LifeLine.astro';
+import Doctors from '../components/Doctors.astro';
+import VisitFacts from '../components/VisitFacts.astro';
+import both from '../assets/photos/both-doctors.jpg';
+import reception from '../assets/photos/reception.jpg';
+import treatmentRoom from '../assets/photos/treatment-room.jpg';
+import wiping from '../assets/photos/wiping-chair.jpg';
+import sealing from '../assets/photos/sealing-instruments.jpg';
+import loading from '../assets/photos/loading-autoclave.jpg';
+import { href } from '../lib/links';
+
+const hygiene = [
+  { photo: wiping, alt: 'A staff member in mask and gloves wiping a green dental chair', caption: 'Chairs are wiped down' },
+  { photo: sealing, alt: 'Gloved hands sealing instruments in a clear pouch', caption: 'Instruments are sealed in pouches' },
+  { photo: loading, alt: 'A tray of pouched instruments going into a steriliser', caption: 'Pouches go into the steriliser' },
+];
+const questions = [
+  { q: 'What does a first visit cost?', a: 'The consultation fee is ₹500. The dentist explains the treatment and its cost before any work begins. You can pay by UPI or card.' },
+  { q: 'When should my child first see a dentist?', a: 'When the first tooth appears, or by the first birthday. An early, easy visit helps a child get used to the clinic.' },
+  { q: 'Are implants only for older people?', a: 'No. Implants suit adults of any age once the jaw has finished growing. What matters is healthy gums and enough bone, which the dentist checks first.' },
+  { q: 'Are you open on Sundays?', a: 'Yes. The clinic is open Tuesday to Sunday, 10 AM to 2 PM and 5 PM to 9 PM. It is closed on Mondays.' },
+  { q: 'Is there parking?', a: 'Yes, parking is available at the clinic in Sunview Apartments, Pocket 4, Sector 11.' },
+];
+---
+<Base
+  title="Dentist in Dwarka Sector 11, New Delhi | Dwarka Dental"
+  description="Family dental clinic in Sector 11, Dwarka. Children's dentistry, root canal treatment, braces and dental implants. Open Tuesday to Sunday. Consultation ₹500."
+  ground="aqua"
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="rails"></div>
+      <div class="hero-text">
+        <h1><span class="young">From the first tooth</span> <span class="grown">to a full new set.</span></h1>
+        <p class="lead">Dr. Komal Yadav and Dr. Jaiveer Yadav look after families in Sector 11, Dwarka.</p>
+        <div class="hero-row">
+          <Picker />
+          <Image class="hero-photo" src={both} alt="Dr. Komal Yadav and Dr. Jaiveer Yadav at the clinic" widths={[440, 880]} sizes="27rem" quality={72} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LifeLine />
+
+  <section class="band band-indigo" aria-labelledby="doctors-title">
+    <div class="wrap">
+      <h2 id="doctors-title">Meet your dentists</h2>
+      <Doctors />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="clinic-title">
+    <div class="wrap">
+      <h2 id="clinic-title">Inside the clinic</h2>
+      <div class="rooms">
+        <Image src={reception} alt="Reception with a front desk, seating and a television" widths={[360, 640, 1100]} sizes="(min-width: 48rem) 34rem, 100vw" quality={70} />
+        <Image src={treatmentRoom} alt="Treatment room with a green dental chair and overhead light" widths={[360, 640, 1100]} sizes="(min-width: 48rem) 34rem, 100vw" quality={70} />
+      </div>
+      <h3>How we keep it clean</h3>
+      <ol class="hygiene">
+        {hygiene.map(({ photo, alt, caption }) => (
+          <li>
+            <Image src={photo} alt={alt} widths={[240, 480, 720]} sizes="(min-width: 48rem) 22rem, 70vw" quality={70} />
+            <p>{caption}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="more"><a href={href('/gallery/')}>See all clinic photos</a></p>
+    </div>
+  </section>
+
+  <section class="band band-aqua" aria-labelledby="visit-title">
+    <div class="wrap">
+      <h2 id="visit-title">Plan your visit</h2>
+      <VisitFacts />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="questions-title">
+    <div class="wrap questions">
+      <h2 id="questions-title">Good to know</h2>
+      <div>
+        {questions.map(({ q, a }) => <details class="question"><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--aqua); padding-block: 1.5rem 2.5rem; }
+  .hero .wrap { position: relative; }
+  .hero .rails { display: none; }
+  h1 { display: grid; line-height: 0.95; }
+  .young { font-size: clamp(2rem, 9vw, 4.2rem); font-weight: 350; font-stretch: 75%; letter-spacing: 0; }
+  .grown { font-size: clamp(2.9rem, 13.5vw, 7.6rem); font-weight: 800; font-stretch: 125%; letter-spacing: -0.045em; line-height: 0.88; margin-top: 0.08em; }
+  .lead { margin-top: 1.4rem; }
+  .hero-row { margin-top: 2rem; }
+  .hero-photo { display: none; }
+  .rooms { display: grid; gap: 1.25rem; margin-block: 2rem 3rem; }
+  .rooms img, .hygiene img { width: 100%; max-width: 640px; border-radius: 0.5rem; }
+  .hygiene { display: grid; grid-auto-flow: column; grid-auto-columns: min(70vw, 22rem); gap: 1.25rem; margin-block: 1.25rem 1.5rem; margin-right: calc(-1 * var(--edge)); padding-right: var(--edge); overflow-x: auto; scroll-snap-type: x proximity; }
+  .hygiene li { scroll-snap-align: start; }
+  .hygiene img { aspect-ratio: 3 / 2; object-fit: cover; }
+  .hygiene p { margin-top: 0.6rem; font-weight: 600; }
+  .more a { display: inline-block; padding-block: 0.6rem; font-weight: 650; }
+  .band-indigo h2 { margin-bottom: 2.5rem; }
+  .questions { display: grid; gap: 2rem; }
+  @media (min-width: 48rem) {
+    .rooms { grid-template-columns: 1fr 1fr; }
+    .hygiene { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); margin-right: 0; padding-right: 0; overflow: visible; }
+  }
+  @media (min-width: 60rem) {
+    .hero { padding-block: 2.5rem 0; }
+    .hero .rails { display: block; top: -2.5rem; bottom: 0; }
+    .hero-text { padding-left: calc(var(--indent) + 1rem); padding-bottom: 4rem; }
+    .hero-row { display: grid; grid-template-columns: 1fr 27rem; gap: 3rem; margin-top: 2.5rem; align-items: start; }
+    .hero-photo { display: block; width: 100%; border-radius: 0.5rem; }
+    .questions { grid-template-columns: 1fr 2fr; }
+  }
+</style>

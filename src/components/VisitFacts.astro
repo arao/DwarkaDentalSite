@@ -1,0 +1,23 @@
+---
+import clinic from '../data/clinic.json';
+import { href, mapHref } from '../lib/links';
+---
+<dl class="facts">
+  <div class="fee"><dt>Consultation</dt><dd>₹{clinic.consultationFee}</dd></div>
+  <div><dt>Open</dt><dd>{clinic.hours.daysLabel}<br />{clinic.hours.sessions.map(({ label }) => <>{label}<br /></>)}{clinic.hours.closedLabel}</dd></div>
+  <div><dt>Address</dt><dd>{clinic.address.street}, {clinic.address.city} {clinic.address.postalCode}<br /><a href={mapHref}>Open in Google Maps</a></dd></div>
+  <div><dt>Payment</dt><dd>{clinic.payment}</dd></div>
+  <div><dt>Parking</dt><dd>{clinic.parking}</dd></div>
+</dl>
+<div class="actions"><a class="button" href={href('/book-appointment/')}>Book an appointment</a></div>
+<style>
+  .facts { display: grid; gap: 1.75rem 3rem; margin-block: 2rem; }
+  dt { font-weight: 700; color: var(--indigo); }
+  dd { font-size: 1.25rem; line-height: 1.4; }
+  .fee dd { font-size: clamp(4rem, 18vw, 7rem); font-weight: 800; font-stretch: 125%; line-height: 1; letter-spacing: -0.03em; color: var(--indigo); }
+  dd a { display: inline-block; padding-block: 0.6rem; }
+  @media (min-width: 48rem) {
+    .facts { grid-template-columns: 1.3fr 1fr 1fr; }
+    .fee { grid-row: span 2; }
+  }
+</style>

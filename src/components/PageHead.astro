@@ -1,0 +1,36 @@
+---
+import Drawing from './Drawing.astro';
+import { href } from '../lib/links';
+interface Props { heading: string; lead: string; trail?: { name: string; path: string }[]; drawing?: string }
+const { heading, lead, trail = [], drawing } = Astro.props;
+---
+<div class:list={['page-head', { drawn: drawing }]}>
+  <div class="wrap">
+    {drawing && <><div class="rails"></div><Drawing name={drawing} /></>}
+    <div class="words">
+      {trail.length > 0 && (
+        <nav aria-label="You are here">{trail.map(({ name, path }) => <a href={href(path)}>{name}</a>)}</nav>
+      )}
+      <h1>{heading}</h1>
+      <p class="lead">{lead}</p>
+      <slot />
+    </div>
+  </div>
+</div>
+<style>
+  .page-head { background: var(--aqua); overflow: hidden; }
+  .words { padding-block: 2rem 3rem; }
+  nav a { display: inline-block; padding-block: 0.6rem; font-weight: 600; }
+  nav a + a { margin-left: 1.25rem; }
+  .lead { margin-top: 1rem; }
+  .words :global(.actions) { margin-top: 1.75rem; }
+  .drawn .wrap { position: relative; }
+  .rails { display: none; }
+  .page-head :global(.drawing path) { animation: none; stroke-dasharray: none; }
+  @media (min-width: 60rem) {
+    .words { padding-block: 3rem 4.5rem; }
+    .drawn .wrap { display: grid; grid-template-columns: var(--drawing) 1fr; column-gap: 4rem; align-items: center; }
+    .drawn :global(.drawing) { align-self: start; }
+    .rails { display: block; top: calc(var(--drawing) * 0.9 - 1px); bottom: 0; }
+  }
+</style>

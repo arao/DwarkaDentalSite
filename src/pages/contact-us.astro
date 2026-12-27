@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import BookingActions from '../components/BookingActions.astro';
+import VisitFacts from '../components/VisitFacts.astro';
+import clinic from '../data/clinic.json';
+import { defaultMessage, telHref } from '../lib/links';
+import { breadcrumbSchema } from '../lib/schema';
+const phones = [clinic.phones.main, clinic.phones.landline, ...clinic.phones.others];
+---
+<Base title="Contact Dwarka Dental: Address, Hours, Phone | Sector 11" description="Dwarka Dental, Sunview Apartments, Flat no 564, Pocket 4, Sector 11, Dwarka, New Delhi 110075. Call or WhatsApp 88601 33673. Closed on Mondays." ground="aqua" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Find us', path: '/contact-us/' }])]}>
+  <PageHead heading="Find us" lead="We are in Sunview Apartments, Pocket 4, Sector 11, Dwarka."><BookingActions message={defaultMessage} /></PageHead>
+  <div class="wrap band">
+    <VisitFacts />
+    <h2>Phone and email</h2>
+    <ul>{phones.map(({ label, number }) => <li><a href={telHref(number)}>{label}</a></li>)}<li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li></ul>
+  </div>
+</Base>
+<style>
+  h2 { margin-top: 4rem; font-size: 1.8rem; }
+  li a { display: inline-block; padding-block: 0.6rem; font-size: 1.25rem; font-weight: 600; }
+</style>

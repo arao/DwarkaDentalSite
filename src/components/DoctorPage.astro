@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import BookingActions from './BookingActions.astro';
+import { doctorSchema, breadcrumbSchema } from '../lib/schema';
+interface Props { doctor: any; title: string; description: string; photo: ImageMetadata; second: ImageMetadata; secondAlt: string }
+const { doctor, title, description, photo, second, secondAlt } = Astro.props;
+const trail = [{ name: 'Home', path: '/' }, { name: 'Our dentists', path: '/dentist-dwarka-dental-about-us/' }];
+const { registration } = doctor;
+---
+<Base title={title} description={description} ground="aqua" schema={[doctorSchema(doctor), breadcrumbSchema([...trail, { name: doctor.name, path: `/${doctor.slug}/` }])]}>
+  <PageHead heading={doctor.name} lead={`${doctor.role}. ${doctor.focus}.`} trail={trail}>
+    <BookingActions message={`Hello Dwarka Dental, I would like an appointment with ${doctor.name}.`} />
+  </PageHead>
+  <div class="wrap columns">
+    <div class="photos">
+      <Image src={photo} alt={doctor.name} widths={[360, 640, 1120]} sizes="(min-width: 60rem) 30rem, 100vw" quality={74} loading="eager" />
+      <Image src={second} alt={secondAlt} widths={[360, 640, 1120]} sizes="(min-width: 60rem) 30rem, 100vw" quality={74} />
+    </div>
+    <div class="prose">
+      <slot />
+      <h2>Qualifications</h2>
+      <ul>
+        {doctor.qualifications.map((line: string) => <li>{line}</li>)}
+        {doctor.post && <li>{doctor.post}</li>}
+        <li>In clinical practice since {doctor.since}</li>
+        <li>Registration {registration.number}, {registration.council}, {registration.year}</li>
+      </ul>
+    </div>
+  </div>
+</Base>
+<style>
+  .columns { display: grid; gap: 3rem 4rem; padding-block: clamp(2.5rem, 7vw, 5rem); }
+  .photos { display: grid; gap: 1.25rem; align-content: start; }
+  img { width: 100%; max-width: 640px; border-radius: 0.5rem; }
+  .prose { font-size: 1.2rem; }
+  @media (min-width: 60rem) { .columns { grid-template-columns: 30rem 1fr; } }
+</style>

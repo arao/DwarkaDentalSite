@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import BookingActions from '../components/BookingActions.astro';
+import VisitFacts from '../components/VisitFacts.astro';
+import doctors from '../data/doctors.json';
+import { href, isPreview } from '../lib/links';
+import { breadcrumbSchema } from '../lib/schema';
+
+export async function getStaticPaths() {
+  const treatments = await getCollection('treatments');
+  return treatments.map((entry) => ({
+    params: { treatment: entry.id },
+    props: { entry, related: entry.data.related.map((id) => treatments.find((other) => other.id === id)!) },
+  }));
+}
+
+const { entry, related } = Astro.props;
+const { name, heading, title, description, summary, drawing } = entry.data;
+const { Content } = await render(entry);
+const showFullText = Boolean(entry.body?.trim()) && (entry.data.approved || isPreview);
+const treating = entry.data.doctors.map((key) => doctors[key]);
+const message = `Hello Dwarka Dental, I would like to ask about ${name === "Kids' smiles" ? "children's dentistry" : name.toLowerCase()}.`;
+const trail = [{ name: 'Home', path: '/' }, { name: 'Treatments', path: '/treatments/' }];
+---
+<Base title={title} description={description} ground="aqua" schema={[breadcrumbSchema([...trail, { name, path: `/${entry.id}/` }])]}>
+  <PageHead heading={heading} lead={summary} trail={trail} drawing={drawing}>
+    <BookingActions message={message} />
+  </PageHead>
+  <div class="wrap columns">
+    <div class="prose">
+      {showFullText ? <Content /> : (
+        <>
+          <h2>Your first visit</h2>
+          <p>The dentist examines your teeth and gums, listens to what is bothering you, and explains the choices and their cost. Nothing starts until you agree.</p>
+        </>
+      )}
+    </div>
+    <aside>
+      <h2>Who will treat you</h2>
+      <ul>{treating.map((doctor) => (
+        <li><a href={href(`/${doctor.slug}/`)}>{doctor.name}</a><span>{doctor.role}</span></li>
+      ))}</ul>
+      <h2>Related treatments</h2>
+      <ul>{related.map((other) => <li><a href={href(`/${other.id}/`)}>{other.data.name}</a></li>)}</ul>
+    </aside>
+  </div>
+  <section class="band band-aqua" aria-labelledby="visit-title">
+    <div class="wrap"><h2 id="visit-title">Plan your visit</h2><VisitFacts /></div>
+  </section>
+</Base>
+<style>
+  .columns { display: grid; gap: 3rem 5rem; padding-block: clamp(2.5rem, 7vw, 5rem); }
+  .prose > :global(h2:first-child) { margin-top: 0; }
+  .prose :global(h3) { margin-top: 1.75rem; }
+  aside h2 { font-size: 1.4rem; }
+  aside ul { margin-block: 0.6rem 2rem; }
+  aside a { display: inline-block; padding-block: 0.55rem; font-weight: 600; font-size: 1.15rem; }
+  aside span { display: block; margin-top: -0.4rem; }
+  @media (min-width: 60rem) { .columns { grid-template-columns: 40rem 1fr; } }
+</style>
