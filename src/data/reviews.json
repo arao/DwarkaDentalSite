@@ -1,4 +1,33 @@
 {
-  "google": { "rating": 4.8, "checked": "December 2026" },
-  "quotes": []
+  "google": {
+    "rating": 4.8,
+    "count": 144,
+    "checked": "December 2026"
+  },
+  "quotes": [
+    {
+      "name": "Sarita M.",
+      "text": "Nice doctor. Very friendly with kids. Expertise hands. Thanks"
+    },
+    {
+      "name": "Sonam S.",
+      "text": "I had got my braces treatment done from here and I am quite very happy with the results. Doctors are amazing and handled everything really well. The clinic is very clean and they maintain high standards of higene. U can always trust the doctors here."
+    },
+    {
+      "name": "Harsh S.",
+      "text": "Had my RCT treatment from Dr. Komal and had my Implants from Dr. Jaiveer. Both are very professional in their work. Completely satisfied with the treatment."
+    },
+    {
+      "name": "Shivani J.",
+      "text": "I had cap treatment from Dr Jaiveer. He operates very patiently and explains you the details very keenly. Also, had bleeding gum issues which has completely stopped. He worked patiently and treated every issue one by one. I would highly recommend the doctor."
+    },
+    {
+      "name": "Avanish P.",
+      "text": "Happy to share outstanding feedback for Dr Jaiveer Yadav at Dwarka Dental clinic..... All work related to dental implants done with utmost care maintaining great hygiene and dedication.. honest approach with clients will go far way to spread good work . Thanks"
+    },
+    {
+      "name": "Rudrani D.",
+      "text": "Took my 75 year old Grandmother for a RCT of molar teeth and it was a very fulfilling experience. Prompt treatment with flexible timings and appointments by Dr. Jaiveer is appreciated a lot. Quality of work and the cost effective treatment makes it worth the time spent. Will definitely consult for more dental problems"
+    }
+  ]
 }

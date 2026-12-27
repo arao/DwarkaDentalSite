@@ -133,7 +133,10 @@ for (const { label, site, base, preview } of builds) {
       const listing = 'https://maps.app.goo.gl/mw5jpnphAsJYiGzu6';
       assert.match(visibleText(home), /What patients say\s+4\.8\s+out of 5 on Google/);
       assert.ok(home.includes(`href="${listing}"`));
-      for (const quote of home.match(/<blockquote[^>]*>/g) ?? []) assert.ok(quote.includes(`cite="${listing}"`), quote);
+      const quotes = home.match(/<blockquote[^>]*>/g) ?? [];
+      assert.equal(quotes.length, 6);
+      assert.equal((visibleText(home).match(/[A-Z][a-z]+ [A-Z]\., on Google/g) ?? []).length, 6);
+      for (const quote of quotes) assert.ok(quote.includes(`cite="${listing}"`), quote);
       for (const { file, html } of pages) assert.doesNotMatch(html, /practo/i, file);
     });
 

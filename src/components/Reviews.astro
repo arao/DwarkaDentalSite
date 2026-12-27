@@ -1,21 +1,20 @@
 ---
 import clinic from '../data/clinic.json';
 import reviews from '../data/reviews.json';
-const { google } = reviews;
-const quotes: string[] = reviews.quotes;
+const { google, quotes } = reviews;
 ---
 <div class="reviews">
   <div class="rating">
     <p class="score">{google.rating}</p>
-    <p>out of 5 on Google, {google.checked}</p>
+    <p>out of 5 on Google, from {google.count} reviews, {google.checked}</p>
     <p class="actions"><a class="button" href={clinic.googleListing}>Read our Google reviews</a></p>
   </div>
   {quotes.length > 0 && (
     <ul>
-      {quotes.map((text) => (
+      {quotes.map(({ name, text }) => (
         <li>
           <blockquote cite={clinic.googleListing}>{text}</blockquote>
-          <p>Patient review on Google</p>
+          <p>{name}, on Google</p>
         </li>
       ))}
     </ul>
@@ -26,7 +25,11 @@ const quotes: string[] = reviews.quotes;
   .score { font-size: clamp(4rem, 18vw, 7rem); font-weight: 800; font-stretch: 125%; line-height: 1; letter-spacing: -0.03em; color: var(--brand); }
   .actions { margin-top: 1.25rem; }
   ul { display: grid; gap: 2rem; }
-  blockquote { margin: 0; max-width: 38rem; font-size: 1.4rem; line-height: 1.35; font-weight: 500; }
+  blockquote { margin: 0; max-width: 38rem; font-size: 1.15rem; line-height: 1.45; font-weight: 500; }
   li p { margin-top: 0.3rem; }
-  @media (min-width: 60rem) { .reviews { grid-template-columns: 20rem 1fr; } }
+  @media (min-width: 60rem) {
+    .reviews { grid-template-columns: 18rem 1fr; }
+    ul { display: block; columns: 2; column-gap: 3rem; }
+    li { break-inside: avoid; padding-bottom: 2rem; }
+  }
 </style>
