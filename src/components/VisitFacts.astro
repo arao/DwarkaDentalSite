@@ -1,12 +1,12 @@
 ---
 import clinic from '../data/clinic.json';
-import { href, mapHref, telHref } from '../lib/links';
+import { hoursLines, href, mapHref, telHref } from '../lib/links';
 interface Props { bookButton?: boolean }
 const { bookButton = true } = Astro.props;
 ---
 <dl class="facts">
   <div class="fee"><dt>Doctor's consultation</dt><dd>₹{clinic.consultationFee}</dd></div>
-  <div><dt>Open</dt><dd>{clinic.hours.daysLabel}<br />{clinic.hours.sessions.map(({ label }) => <>{label}<br /></>)}{clinic.hours.closedLabel}</dd></div>
+  <div><dt>Open</dt><dd>{hoursLines.map(({ label, times }) => <span class="day"><b>{label}</b> {times}</span>)}</dd></div>
   <div><dt>Emergency</dt><dd>Call Dr. Jaiveer Yadav, even when the clinic is closed<br /><a href={telHref(clinic.phones.emergency.number)}>{clinic.phones.emergency.label}</a></dd></div>
   <div><dt>Address</dt><dd>{clinic.address.street}, {clinic.address.city} {clinic.address.postalCode}<br /><a href={mapHref}>Open in Google Maps</a></dd></div>
   <div><dt>Payment and parking</dt><dd>{clinic.payment}<br />{clinic.parking}</dd></div>
@@ -17,6 +17,9 @@ const { bookButton = true } = Astro.props;
   dt { font-weight: 700; color: var(--brand); }
   dd { font-size: 1.25rem; line-height: 1.4; }
   .fee dd { font-size: clamp(4rem, 18vw, 7rem); font-weight: 800; font-stretch: 125%; line-height: 1; letter-spacing: -0.03em; color: var(--brand); }
+  .day { display: block; }
+  .day + .day { margin-top: 0.4rem; }
+  .day b { display: block; font-size: 1.1rem; font-weight: 600; }
   dd a { display: inline-block; padding-block: 0.6rem; }
   @media (min-width: 48rem) {
     .facts { grid-template-columns: 1.3fr 1fr 1fr; }

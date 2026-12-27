@@ -1,11 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildMessage, dateProblem, whatsappHref } from '../src/lib/booking.js';
+import { readFileSync } from 'node:fs';
+import { buildMessage, dateProblem, hoursOn, timeProblem, whatsappHref } from '../src/lib/booking.js';
 
 const today = '2026-12-27';
 
-test('refuses a Monday and says why', () => {
-  assert.match(dateProblem('2027-01-04', today), /closed on Mondays/);
+const { hours } = JSON.parse(readFileSync(new URL('../src/data/clinic.json', import.meta.url), 'utf8'));
+const monday = '2027-01-04';
+
+test('accepts a Monday evening but not a Monday morning', () => {
+  assert.equal(dateProblem(monday, today), null);
+  assert.equal(timeProblem(monday, 'Afternoon or evening', hours), null);
+  assert.match(timeProblem(monday, 'Morning', hours), /Monday.*5\sPM to 8\sPM/);
+});
+
+test('accepts mornings on other days, and a time without a day', () => {
+  for (const day of ['2027-01-03', '2027-01-05', '2027-01-09', '']) assert.equal(timeProblem(day, 'Morning', hours), null, day);
+});
+
+test('knows the hours of every day of the week', () => {
+  const week = ['2027-01-03', monday, '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09'];
+  const weekday = '10 AM to 2 PM and 4:30 PM to 8:30 PM';
+  assert.deepEqual(week.map((day) => hoursOn(day, hours).replace(/\s/g, ' ')), ['10 AM to 6 PM', '5 PM to 8 PM', ...Array(5).fill(weekday)]);
 });
 
 test('refuses a past date and says why', () => {

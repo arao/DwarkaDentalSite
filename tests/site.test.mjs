@@ -99,18 +99,14 @@ for (const { label, site, base, preview } of builds) {
 
     await t.test('gives the clinic hours and the emergency number', () => {
       for (const { file, html } of fullPages) {
-        assert.match(visibleText(html), /10\sAM to 2\sPM and 4:30\sPM to 8:30\sPM/, file);
-        assert.doesNotMatch(html, /\b9\sPM/, file);
-        assert.ok(html.includes('"opens":"16:30","closes":"20:30"'), file);
+        const text = visibleText(html).replace(/\s+/g, ' ');
+        for (const line of ['Tuesday to Saturday: 10 AM to 2 PM and 4:30 PM to 8:30 PM', 'Sunday: 10 AM to 6 PM', 'Monday: 5 PM to 8 PM']) assert.ok(text.includes(line), `${file}: ${line}`);
+        assert.doesNotMatch(text, /closed on monday|monday closed|tuesday to sunday|\b9 PM|at the clinic:? tuesday/i, file);
+        const clinic = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+        assert.deepEqual(clinic.openingHoursSpecification.map(({ dayOfWeek, opens, closes }) => `${dayOfWeek.length} ${opens}-${closes}`), ['5 10:00-14:00', '5 16:30-20:30', '1 10:00-18:00', '1 17:00-20:00'], file);
       }
       for (const path of ['/', '/book-appointment/', '/contact-us/', '/root-canal-treatment/']) assert.match(visibleText(read(path)), /Emergency\s+Call Dr\. Jaiveer Yadav, even when the clinic is closed\s+88601 33673/, path);
       assert.match(visibleText(read('/')), /In an emergency, call Dr\. Jaiveer Yadav on\s+88601 33673/);
-    });
-
-    await t.test('says when Dr. Jaiveer is at the clinic', () => {
-      for (const path of ['/', '/dr-jaiveer-yadav/', '/dental-implants/']) {
-        assert.match(visibleText(read(path)), /Tuesday to Saturday, 5\sPM to 8:30\sPM[\s\S]*Sunday, 10\sAM to 6\sPM/, path);
-      }
     });
 
     await t.test('sends calls and WhatsApp to the main number', () => {

@@ -6,10 +6,11 @@ import VisitFacts from '../components/VisitFacts.astro';
 import clinic from '../data/clinic.json';
 import { defaultMessage, hoursText } from '../lib/links';
 import { breadcrumbSchema } from '../lib/schema';
+const times = ['Morning', 'Afternoon or evening'];
 const who = ['Myself', 'My child', 'A parent or grandparent', 'Someone else'];
 const reasons = ['Check-up', 'Tooth pain', "Child's visit", 'Missing tooth or implant', 'Root canal', 'Braces or aligners', 'Gums', 'Smile, whitening or veneers', 'Wisdom tooth', 'Something else'];
 ---
-<Base title="Book a Dentist Appointment in Dwarka | Dwarka Dental" description={`Book a visit to Dwarka Dental, Sector 11, by WhatsApp or phone. ${hoursText}. Consultation ₹${clinic.consultationFee}.`} ground="tint" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book', path: '/book-appointment/' }])]}>
+<Base title="Book a Dentist Appointment in Dwarka | Dwarka Dental" description={`Book a visit to Dwarka Dental, Sector 11, by WhatsApp or phone. Open every day, Monday evenings only. Consultation ₹${clinic.consultationFee}.`} ground="tint" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book', path: '/book-appointment/' }])]}>
   <PageHead heading="Book an appointment" lead={`Message or call us. We are open ${hoursText}.`}>
     <BookingActions message={defaultMessage} />
   </PageHead>
@@ -20,10 +21,11 @@ const reasons = ['Check-up', 'Tooth pain', "Child's visit", 'Missing tooth or im
       <p class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-problem" /><span class="problem" id="name-problem" role="alert"></span></p>
       <p class="field"><label for="forWhom">Who is the visit for?</label><select id="forWhom" name="forWhom">{who.map((option) => <option>{option}</option>)}</select></p>
       <p class="field"><label for="reason">What is it about?</label><select id="reason" name="reason">{reasons.map((option) => <option>{option}</option>)}</select></p>
-      <p class="field"><label for="date">Preferred day (optional, closed on Mondays)</label><input id="date" name="date" type="date" aria-describedby="date-problem" /><span class="problem" id="date-problem" role="alert"></span></p>
+      <p class="field"><label for="date">Preferred day (optional)</label><input id="date" name="date" type="date" aria-describedby="date-hours date-problem" /><span id="date-hours" aria-live="polite"></span><span class="problem" id="date-problem" role="alert"></span></p>
       <fieldset class="field">
         <legend>Preferred time (optional)</legend>
-        {clinic.hours.sessions.map(({ name, label }) => <label class="choice"><input type="radio" name="time" value={`${name}, ${label}`} />{name}, {label}</label>)}
+        {times.map((time) => <label class="choice"><input type="radio" name="time" value={time} aria-describedby="time-problem" />{time}</label>)}
+        <span class="problem" id="time-problem" role="alert"></span>
       </fieldset>
       <p class="field"><label for="note">Anything we should know? (optional)</label><textarea id="note" name="note" rows="3" maxlength="500"></textarea></p>
       <button class="button" type="submit">Open WhatsApp</button>
@@ -35,7 +37,8 @@ const reasons = ['Check-up', 'Tooth pain', "Child's visit", 'Missing tooth or im
   </section>
 </Base>
 <script>
-  import { buildMessage, dateProblem, whatsappHref } from '../lib/booking.js';
+  import clinic from '../data/clinic.json';
+  import { buildMessage, dateProblem, hoursOn, timeProblem, whatsappHref } from '../lib/booking.js';
 
   const form = document.querySelector<HTMLFormElement>('#booking')!;
   const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
@@ -47,16 +50,27 @@ const reasons = ['Check-up', 'Tooth pain', "Child's visit", 'Missing tooth or im
     return problem ? field(name) : null;
   };
   const checkName = () => report('name', field('name').value.trim() ? null : 'Please type your name.');
-  const checkDate = () => report('date', dateProblem(field('date').value, clinicToday()));
+  const checkDate = () => {
+    const chosen = field('date').value;
+    const problem = dateProblem(chosen, clinicToday());
+    document.getElementById('date-hours')!.textContent = chosen && !problem ? `Open that day: ${hoursOn(chosen, clinic.hours)}` : '';
+    return report('date', problem);
+  };
+  const checkTime = () => {
+    const problem = timeProblem(field('date').value, field('time').value, clinic.hours);
+    document.getElementById('time-problem')!.textContent = problem ?? '';
+    return problem ? form.querySelector<HTMLInputElement>('[name=time]:checked') : null;
+  };
 
   field('date').min = clinicToday();
-  field('date').addEventListener('change', checkDate);
+  field('date').addEventListener('change', () => { checkDate(); checkTime(); });
+  for (const choice of form.querySelectorAll('[name=time]')) choice.addEventListener('change', checkTime);
   field('name').addEventListener('change', checkName);
   form.hidden = false;
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const problems = [checkName(), checkDate()].filter((found) => found !== null);
+    const problems = [checkName(), checkDate(), checkTime()].filter((found) => found !== null);
     if (problems.length > 0) {
       problems[0].focus();
       return;

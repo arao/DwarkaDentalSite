@@ -25,14 +25,14 @@ const questions = [
   { q: 'What does a first visit cost?', a: `₹500, which covers the doctor's consultation. The dentist explains the treatment and its cost before any work begins. You can pay by UPI or card.` },
   { q: 'When should my child first see a dentist?', a: 'When the first tooth appears, or by the first birthday. An early, easy visit helps a child get used to the clinic.' },
   { q: 'Are implants only for older people?', a: 'No. Implants suit adults of any age once the jaw has finished growing. What matters is healthy gums and enough bone, which the dentist checks first.' },
-  { q: 'Are you open on Sundays?', a: `Yes. The clinic is open ${hoursText}. It is closed on Mondays.` },
+  { q: 'Are you open on Sundays?', a: `Yes, we are open every day: ${hoursText}.` },
   { q: 'What should I do in an emergency?', a: `Call Dr. Jaiveer Yadav on ${clinic.phones.emergency.label}, even when the clinic is closed.` },
   { q: 'Is there parking?', a: 'Yes, parking is available at the clinic in Sunview Apartments, Pocket 4, Sector 11.' },
 ];
 ---
 <Base
   title="Dentist in Dwarka Sector 11, New Delhi | Dwarka Dental"
-  description="Family dental clinic in Sector 11, Dwarka. Children's dentistry, root canal treatment, braces and dental implants. Open Tuesday to Sunday. Consultation ₹500."
+  description="Family dental clinic in Sector 11, Dwarka. Children's dentistry, root canal treatment, braces and dental implants. Open every day. Consultation ₹500."
   ground="tint"
 >
   <section class="hero">
@@ -40,7 +40,7 @@ const questions = [
       <div class="rails"></div>
       <div class="hero-text">
         <h1><span class="young">From the first tooth</span> <span class="grown">to a full new set.</span> <span class="place">Family dental clinic in Sector 11, Dwarka</span></h1>
-        <p class="lead">Dr. Jaiveer Yadav and Dr. Komal Yadav. Consultation ₹{clinic.consultationFee}. Open {clinic.hours.daysLabel}.</p>
+        <p class="lead">Dr. Jaiveer Yadav and Dr. Komal Yadav. Consultation ₹{clinic.consultationFee}. Open every day.</p>
         <div class="hero-row">
           <Picker />
           <Image class="hero-photo" src={both} alt="Dr. Jaiveer Yadav and Dr. Komal Yadav at the clinic" widths={[440, 720, 880]} sizes="(min-width: 60rem) 27rem, 100vw" quality={72} loading="eager" fetchpriority="high" />

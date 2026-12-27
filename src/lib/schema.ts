@@ -31,9 +31,9 @@ export const clinicSchema = () => ({
   },
   hasMap: clinic.googleListing,
   geo: { '@type': 'GeoCoordinates', ...clinic.position },
-  openingHoursSpecification: clinic.hours.sessions.map(({ opens, closes }) => ({
-    '@type': 'OpeningHoursSpecification', dayOfWeek: clinic.hours.openDays, opens, closes,
-  })),
+  openingHoursSpecification: clinic.hours.flatMap(({ days, sessions }) => sessions.map(({ opens, closes }) => ({
+    '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens, closes,
+  }))),
   makesOffer: {
     '@type': 'Offer', name: 'Consultation', price: clinic.consultationFee, priceCurrency: 'INR',
   },
