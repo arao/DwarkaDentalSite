@@ -16,6 +16,7 @@ const cards = [
       <h3>{doctor.name}</h3>
       <p class="role">{doctor.role}{'post' in doctor && <>. {doctor.post}</>}</p>
       <p>{doctor.focus}. {line}</p>
+      {'atClinic' in doctor && <p>At the clinic: {doctor.atClinic.join('; ')}.</p>}
       <p><a href={href(`/${doctor.slug}/`)}>About {doctor.name}</a></p>
     </li>
   ))}

@@ -100,11 +100,17 @@ for (const { label, site, base, preview } of builds) {
     await t.test('gives the clinic hours and the emergency number', () => {
       for (const { file, html } of fullPages) {
         assert.match(visibleText(html), /10\sAM to 2\sPM and 4:30\sPM to 8:30\sPM/, file);
-        assert.doesNotMatch(html, /\b[59]\sPM/, file);
+        assert.doesNotMatch(html, /\b9\sPM/, file);
         assert.ok(html.includes('"opens":"16:30","closes":"20:30"'), file);
       }
       for (const path of ['/', '/book-appointment/', '/contact-us/', '/root-canal-treatment/']) assert.match(visibleText(read(path)), /Emergency\s+Call Dr\. Jaiveer Yadav, even when the clinic is closed\s+88601 33673/, path);
       assert.match(visibleText(read('/')), /In an emergency, call Dr\. Jaiveer Yadav on\s+88601 33673/);
+    });
+
+    await t.test('says when Dr. Jaiveer is at the clinic', () => {
+      for (const path of ['/', '/dr-jaiveer-yadav/', '/dental-implants/']) {
+        assert.match(visibleText(read(path)), /Tuesday to Saturday, 5\sPM to 8:30\sPM[\s\S]*Sunday, 10\sAM to 6\sPM/, path);
+      }
     });
 
     await t.test('sends calls and WhatsApp to the main number', () => {

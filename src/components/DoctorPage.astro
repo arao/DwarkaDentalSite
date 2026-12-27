@@ -12,6 +12,7 @@ const { registration } = doctor;
 ---
 <Base title={title} description={description} ground="tint" schema={[doctorSchema(doctor), breadcrumbSchema([...trail, { name: doctor.name, path: `/${doctor.slug}/` }])]}>
   <PageHead heading={doctor.name} lead={`${doctor.role}. ${doctor.focus}.`} trail={trail}>
+    {doctor.atClinic && <p class="at-clinic"><strong>At the clinic</strong>{doctor.atClinic.map((line: string) => <span>{line}</span>)}</p>}
     <BookingActions message={`Hello Dwarka Dental, I would like an appointment with ${doctor.name}.`} />
   </PageHead>
   <div class="wrap columns">
@@ -35,6 +36,8 @@ const { registration } = doctor;
   </section>
 </Base>
 <style>
+  .at-clinic { margin-top: 1rem; font-size: 1.2rem; }
+  .at-clinic span { display: block; }
   .columns { display: grid; gap: 3rem 4rem; padding-block: clamp(2.5rem, 7vw, 5rem); }
   .photos { display: grid; gap: 1.25rem; align-content: start; }
   img { width: 100%; max-width: 640px; border-radius: 0.5rem; }
