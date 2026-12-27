@@ -87,6 +87,12 @@ for (const { label, site, base, preview } of builds) {
 
     await t.test('publishes unapproved text only in preview', () => {
       assert.equal(read('/kids-dentistry/').includes(draftOnlyText), preview);
+      const guides = fullPages.filter(({ html }) => html.includes('Who will treat you'));
+      assert.equal(guides.length, 14);
+      for (const { file, html } of guides) {
+        assert.equal(/<h2[^>]*>(Common questions|Questions parents ask)<\/h2>/.test(html), preview, file);
+        assert.equal(html.includes('Nothing starts until you agree.'), !preview, file);
+      }
     });
 
     await t.test('names both doctors as co-founders and lists Dr. Jaiveer first', () => {
