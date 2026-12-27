@@ -30,6 +30,7 @@ export const clinicSchema = () => ({
     addressCountry: 'IN',
   },
   hasMap: clinic.googleListing,
+  sameAs: [clinic.instagram.url],
   geo: { '@type': 'GeoCoordinates', ...clinic.position },
   openingHoursSpecification: clinic.hours.flatMap(({ days, sessions }) => sessions.map(({ opens, closes }) => ({
     '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens, closes,

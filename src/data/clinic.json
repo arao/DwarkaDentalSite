@@ -33,5 +33,6 @@
   "consultationFee": 500,
   "payment": "UPI and cards accepted",
   "parking": "Parking is available at the clinic",
-  "googleListing": "https://maps.app.goo.gl/mw5jpnphAsJYiGzu6"
+  "googleListing": "https://maps.app.goo.gl/mw5jpnphAsJYiGzu6",
+  "instagram": { "label": "@dentaldwarka", "url": "https://www.instagram.com/dentaldwarka/" }
 }

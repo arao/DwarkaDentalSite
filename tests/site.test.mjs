@@ -146,6 +146,14 @@ for (const { label, site, base, preview } of builds) {
       for (const { file, html } of pages) assert.doesNotMatch(html, /practo/i, file);
     });
 
+    await t.test('links the clinic Instagram from every page and tells search engines it is ours', () => {
+      const instagram = 'https://www.instagram.com/dentaldwarka/';
+      for (const { file, html } of pages) {
+        if (html.includes('<footer')) assert.ok(html.includes(`href="${instagram}"`), file);
+      }
+      assert.ok(read('/').includes(`"sameAs":["${instagram}"]`));
+    });
+
     await t.test('shows the fee and address wherever people decide', () => {
       for (const path of ['/book-appointment/', '/dr-komal-yadav/', '/dr-jaiveer-yadav/', '/kids-dentistry/']) {
         const main = visibleText(read(path).match(/<main[\s\S]*<\/main>/)[0]);
