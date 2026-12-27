@@ -7,7 +7,7 @@ const { bookButton = true } = Astro.props;
 <dl class="facts">
   <div class="fee"><dt>Doctor's consultation</dt><dd>₹{clinic.consultationFee}</dd></div>
   <div><dt>Open</dt><dd>{hoursLines.map(({ label, times }) => <span class="day"><b>{label}</b> {times}</span>)}</dd></div>
-  <div><dt>Emergency</dt><dd>Call Dr. Jaiveer Yadav, even when the clinic is closed<br /><a href={telHref(clinic.phones.emergency.number)}>{clinic.phones.emergency.label}</a></dd></div>
+  <div><dt>Emergency</dt><dd>Call Dr. Jaiveer Yadav, even when the clinic is closed<br /><a href={telHref(clinic.phones.emergency.number)}>{clinic.phones.emergency.label}</a><span class="hospital">{clinic.hospitalAdvice}</span></dd></div>
   <div><dt>Address</dt><dd>{clinic.address.street}, {clinic.address.city} {clinic.address.postalCode}<br /><a href={mapHref}>Open in Google Maps</a></dd></div>
   <div><dt>Payment and parking</dt><dd>{clinic.payment}<br />{clinic.parking}</dd></div>
 </dl>
@@ -20,6 +20,7 @@ const { bookButton = true } = Astro.props;
   .day { display: block; }
   .day + .day { margin-top: 0.4rem; }
   .day b { display: block; font-size: 1.1rem; font-weight: 600; }
+  .hospital { display: block; font-size: 1.05rem; }
   dd a { display: inline-block; padding-block: 0.6rem; }
   @media (min-width: 48rem) {
     .facts { grid-template-columns: 1.3fr 1fr 1fr; }

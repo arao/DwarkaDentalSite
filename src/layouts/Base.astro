@@ -107,7 +107,7 @@ const { main } = clinic.phones;
 
 <style>
   .draft { padding: 0.4rem var(--edge); background: var(--ink); color: var(--white); font-size: 0.95rem; text-align: center; }
-  .site-header .wrap { display: flex; align-items: center; gap: 0.75rem; padding-block: 0.75rem; }
+  .site-header .wrap { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.75rem; padding-block: 0.75rem; }
   .brand { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; font-size: 1.3rem; font-weight: 700; line-height: 1; text-decoration: none; }
   .brand span { padding-top: 0.2em; }
   .nav-wide { display: none; gap: 1.6rem; }
@@ -132,6 +132,12 @@ const { main } = clinic.phones;
   .bottom-bar a { display: grid; place-items: center; min-height: 3.5rem; background: var(--action); color: var(--action-text); font-size: 1.2rem; font-weight: 650; text-decoration: none; }
   .bottom-bar a + a { background: var(--ink); color: var(--white); }
   .bottom-bar a:focus-visible { outline-color: currentColor; outline-offset: -6px; box-shadow: none; }
+  @media (max-width: 24rem) {
+    .site-header .wrap { column-gap: 0.4rem; }
+    .brand { gap: 0.4rem; font-size: 1.15rem; }
+    .call { padding-inline: 1rem; }
+  }
+  @media print { .bottom-bar { display: none; } }
   @media (min-width: 60rem) {
     .nav-wide { display: flex; }
     .site-header .brand img { width: 4rem; height: auto; margin-left: 0.6rem; }

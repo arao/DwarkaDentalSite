@@ -38,6 +38,7 @@ It usually takes one to three visits. An infected tooth may need medicine inside
 - Chew on the other side until the final filling or crown is on.
 - Do not put off the crown if one is advised.
 - Call the clinic if you get swelling, fever or pain that is getting worse.
+- Go to a hospital emergency department or call 112 if you find it hard to breathe, speak or swallow, have a lot of swelling in your mouth, have a swollen or painful eye, or cannot open your mouth properly.
 
 ## Common questions
 

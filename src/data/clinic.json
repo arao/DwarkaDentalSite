@@ -29,6 +29,7 @@
     { "label": "Sunday", "days": ["Sunday"], "sessions": [{ "opens": "10:00", "closes": "18:00", "label": "10 AM to 6 PM" }] },
     { "label": "Monday", "days": ["Monday"], "sessions": [{ "opens": "17:00", "closes": "20:00", "label": "5 PM to 8 PM" }] }
   ],
+  "hospitalAdvice": "Go to a hospital emergency department or call 112 if you find it hard to breathe, speak or swallow, have a lot of swelling in your mouth, have a swollen or painful eye, or cannot open your mouth properly.",
   "consultationFee": 500,
   "payment": "UPI and cards accepted",
   "parking": "Parking is available at the clinic",

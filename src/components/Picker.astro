@@ -27,7 +27,7 @@ const choices = [
           <a class="button button-quiet" href={href(path)}>{link}</a>
         </div>
         <p>{answer}</p>
-        {callFirst && <p>In an emergency, call Dr. Jaiveer Yadav on <a href={telHref(clinic.phones.emergency.number)}>{clinic.phones.emergency.label}</a>, even when the clinic is closed.</p>}
+        {callFirst && <p>In an emergency, call Dr. Jaiveer Yadav on <a href={telHref(clinic.phones.emergency.number)}>{clinic.phones.emergency.label}</a>, even when the clinic is closed. {clinic.hospitalAdvice}</p>}
       </div>
     ))}
   </div>

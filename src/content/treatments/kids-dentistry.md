@@ -22,7 +22,8 @@ Come sooner if you notice:
 - pain, or chewing on one side only
 - a swelling or a pimple on the gum
 - a tooth that is chipped, loose or knocked by a fall
-- thumb sucking or bottle feeding at night that continues past the toddler years
+- a bottle at bedtime, or bottle feeding that continues after the first birthday
+- thumb sucking that continues past the toddler years
 
 ## What happens at the first visit
 
@@ -42,6 +43,7 @@ Milk teeth hold the space for adult teeth. A badly decayed milk tooth can hurt, 
 - Brush twice a day, and last thing at night.
 - Use a rice-grain smear of fluoride toothpaste until age three, then a pea-sized amount.
 - Help with brushing until your child is about seven or eight.
+- Do not put your child to bed with a bottle. Milk or juice left on the teeth overnight causes decay.
 - Keep sweets and juice to mealtimes, and give water in between.
 
 ## Questions parents ask
@@ -56,4 +58,14 @@ Often, yes. It depends on how deep the cavity is and how soon the tooth will fal
 
 ### A tooth has been knocked out. What now?
 
-Call Dr. Jaiveer Yadav on [88601 33673](tel:+918860133673) straight away, even if the clinic is closed. For an adult tooth, hold it by the crown, keep it in milk and do not scrub it. Do not push a milk tooth back in.
+Call Dr. Jaiveer Yadav on [88601 33673](tel:+918860133673) straight away, even if the clinic is closed.
+
+Never put a milk tooth back in. It can damage the adult tooth growing underneath.
+
+If it is an adult tooth, act at once:
+
+1. Hold it by the white part, the crown. Do not touch the root.
+2. If it is dirty, rinse it gently in milk. Do not scrub it.
+3. Put it back in its place, and have your child bite gently on a clean cloth to hold it.
+4. If it will not go back in, keep it in milk.
+5. See a dentist as soon as you can. The sooner, the better the chance of saving it.

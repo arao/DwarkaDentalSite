@@ -19,7 +19,7 @@ export const clinicSchema = () => ({
   image: absolute('/og.png'),
   telephone: clinic.phones.main.number,
   contactPoint: allPhones.map(({ number }) => ({
-    '@type': 'ContactPoint', telephone: number, contactType: 'appointments',
+    '@type': 'ContactPoint', telephone: number, contactType: number === clinic.phones.emergency.number ? 'emergency' : 'appointments',
   })),
   email: clinic.email,
   address: {

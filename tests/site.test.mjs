@@ -11,7 +11,7 @@ const requiredPages = [
   '/dentist-dwarka-dental-about-us/', '/book-appointment/', '/contact-us/', '/gallery/', '/kids-dentistry/',
   '/dr-jaiveer-yadav/', '/dr-komal-yadav/', '/privacy/', '/blog/', '/contact/',
 ];
-const redirects = { '/blog/': '/treatments/', '/contact/': '/contact-us/' };
+const redirects = { '/blog/': '/treatments/', '/contact/': '/contact-us/', '/dental/': '/dental-crown-bridges/', '/category/dental/': '/treatments/' };
 const builds = [
   { label: 'preview', site: 'https://arao.github.io', base: '/DwarkaDentalSite', preview: true },
   { label: 'live', site: 'https://dwarkadental.in', base: '', preview: false },
@@ -107,6 +107,14 @@ for (const { label, site, base, preview } of builds) {
       }
       for (const path of ['/', '/book-appointment/', '/contact-us/', '/root-canal-treatment/']) assert.match(visibleText(read(path)), /Emergency\s+Call Dr\. Jaiveer Yadav, even when the clinic is closed\s+88601 33673/, path);
       assert.match(visibleText(read('/')), /In an emergency, call Dr\. Jaiveer Yadav on\s+88601 33673/);
+    });
+
+    await t.test('says when to go to hospital wherever it gives emergency advice', () => {
+      for (const { file, html } of fullPages) {
+        const text = visibleText(html);
+        if (/emergency\s+call|in an emergency/i.test(text)) assert.match(text, /hospital emergency department or call 112/, file);
+      }
+      assert.match(visibleText(read('/root-canal-treatment/')), /hospital emergency department/);
     });
 
     await t.test('sends calls and WhatsApp to the main number', () => {

@@ -6,17 +6,23 @@ const longDate = (isoDate) =>
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
   });
 
-export function dateProblem(isoDate, todayIso) {
+const lastClosing = (sessions) => sessions.at(-1).closes;
+
+export function dateProblem(isoDate, now, hours) {
   if (!isoDate) return null;
-  if (isoDate < todayIso) return 'That day has already passed. Please choose another.';
+  if (isoDate < now.date) return 'That day has already passed. Please choose another.';
+  if (isoDate === now.date && now.time >= lastClosing(sessionsOn(isoDate, hours))) return 'The clinic has closed for today. Please choose another day.';
   return null;
 }
 
 export const hoursOn = (isoDate, hours) => sessionsOn(isoDate, hours).map(({ label }) => label).join(' and ');
 
-export function timeProblem(isoDate, time, hours) {
+export function timeProblem(isoDate, time, now, hours) {
   if (!isoDate || time !== 'Morning') return null;
-  if (sessionsOn(isoDate, hours).some(({ opens }) => opens < '12:00')) return null;
+  if (sessionsOn(isoDate, hours).some(({ opens }) => opens < '12:00')) {
+    const morningIsOver = isoDate === now.date && now.time >= '12:00';
+    return morningIsOver ? 'This morning has passed. Please choose the evening, or another day.' : null;
+  }
   return `On ${dayName(isoDate)} the clinic is open ${hoursOn(isoDate, hours)}. Please choose the evening, or another day.`;
 }
 

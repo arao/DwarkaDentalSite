@@ -12,5 +12,7 @@ export default defineConfig({
   redirects: {
     '/blog/': `${base.replace(/\/$/, '')}/treatments/`,
     '/contact/': `${base.replace(/\/$/, '')}/contact-us/`,
+    '/dental/': `${base.replace(/\/$/, '')}/dental-crown-bridges/`,
+    '/category/dental/': `${base.replace(/\/$/, '')}/treatments/`,
   },
 });

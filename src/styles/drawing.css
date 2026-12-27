@@ -22,6 +22,7 @@
 .rails::before { left: var(--rail-first); background: var(--brand); }
 .rails::after { left: var(--rail-second); background: var(--second); }
 
+@media print { .drawing path { animation: none; stroke-dasharray: none; } }
 @media (min-width: 60rem) {
   :root { --drawing: 25rem; }
 }

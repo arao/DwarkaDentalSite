@@ -76,6 +76,8 @@ const recolouredCss = recoloured.map(({ id, ...colours }) => `
 </div>
 <script is:inline>
   (() => {
+    const remember = (id) => { try { sessionStorage.setItem('palette', id); } catch { /* storage is blocked: the choice lasts for this page */ } };
+    const remembered = () => { try { return sessionStorage.getItem('palette'); } catch { return null; } };
     const strip = document.querySelector('.palettes');
     const buttons = [...document.querySelectorAll('[data-choose]')];
     const ids = buttons.map((button) => button.dataset.choose);
@@ -85,12 +87,12 @@ const recolouredCss = recoloured.map(({ id, ...colours }) => `
       const chosen = buttons[ids.indexOf(id)];
       strip.scrollLeft = chosen.offsetLeft - (strip.clientWidth - chosen.offsetWidth) / 2;
     };
-    const wanted = [new URLSearchParams(location.search).get('palette'), sessionStorage.getItem('palette')].find((id) => ids.includes(id));
+    const wanted = [new URLSearchParams(location.search).get('palette'), remembered()].find((id) => ids.includes(id));
     choose(wanted ?? ids[0]);
-    if (wanted) sessionStorage.setItem('palette', wanted);
+    if (wanted) remember(wanted);
     for (const button of buttons) button.addEventListener('click', () => {
       choose(button.dataset.choose);
-      sessionStorage.setItem('palette', button.dataset.choose);
+      remember(button.dataset.choose);
     });
   })();
 </script>

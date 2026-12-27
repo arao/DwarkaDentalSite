@@ -42,7 +42,10 @@ const reasons = ['Check-up', 'Tooth pain', "Child's visit", 'Missing tooth or im
 
   const form = document.querySelector<HTMLFormElement>('#booking')!;
   const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
-  const clinicToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+  const clinicNow = () => {
+    const [date, time] = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Kolkata' }).split(' ');
+    return { date, time: time.slice(0, 5) };
+  };
 
   const report = (name: string, problem: string | null) => {
     document.getElementById(`${name}-problem`)!.textContent = problem ?? '';
@@ -52,17 +55,17 @@ const reasons = ['Check-up', 'Tooth pain', "Child's visit", 'Missing tooth or im
   const checkName = () => report('name', field('name').value.trim() ? null : 'Please type your name.');
   const checkDate = () => {
     const chosen = field('date').value;
-    const problem = dateProblem(chosen, clinicToday());
+    const problem = dateProblem(chosen, clinicNow(), clinic.hours);
     document.getElementById('date-hours')!.textContent = chosen && !problem ? `Open that day: ${hoursOn(chosen, clinic.hours)}` : '';
     return report('date', problem);
   };
   const checkTime = () => {
-    const problem = timeProblem(field('date').value, field('time').value, clinic.hours);
+    const problem = timeProblem(field('date').value, field('time').value, clinicNow(), clinic.hours);
     document.getElementById('time-problem')!.textContent = problem ?? '';
     return problem ? form.querySelector<HTMLInputElement>('[name=time]:checked') : null;
   };
 
-  field('date').min = clinicToday();
+  field('date').min = clinicNow().date;
   field('date').addEventListener('change', () => { checkDate(); checkTime(); });
   for (const choice of form.querySelectorAll('[name=time]')) choice.addEventListener('change', checkTime);
   field('name').addEventListener('change', checkName);
