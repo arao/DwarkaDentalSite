@@ -8,7 +8,7 @@ group: "Repair and relief"
 order: 1
 promoted: true
 drawing: "rootCanal"
-doctors: [komal, jaiveer]
+doctors: [jaiveer, komal]
 related: [dental-crown-bridges, dental-filling, wisdom-tooth-warning-signs-and-removal]
 approved: false
 ---

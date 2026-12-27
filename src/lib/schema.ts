@@ -37,6 +37,7 @@ export const clinicSchema = () => ({
   makesOffer: {
     '@type': 'Offer', name: 'Consultation', price: clinic.consultationFee, priceCurrency: 'INR',
   },
+  founder: { '@id': absolute(`/${doctors.jaiveer.slug}/`) + '#person' },
   employee: Object.values(doctors).map(({ slug, name }) => ({
     '@type': 'Person', '@id': absolute(`/${slug}/`) + '#person', name,
   })),

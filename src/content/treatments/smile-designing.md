@@ -6,7 +6,7 @@ description: "Smile designing in Sector 11, Dwarka: the shape, shade and spacing
 summary: "The shape, shade and spacing of your teeth are planned together, around your face, before anything is done."
 group: "Straighten and brighten"
 order: 2
-doctors: [komal, jaiveer]
+doctors: [jaiveer, komal]
 related: [cosmetic-dentistry, teeth-whitening]
 approved: false
 drawing: "smile"

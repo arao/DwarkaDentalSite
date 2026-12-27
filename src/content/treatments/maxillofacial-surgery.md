@@ -6,7 +6,7 @@ description: "Oral and maxillofacial surgery in Sector 11, Dwarka, New Delhi: su
 summary: "Surgical care of the teeth, mouth and jaw. The first visit is an examination and X-rays, so you know what is needed and why."
 group: "Repair and relief"
 order: 5
-doctors: [komal, jaiveer]
+doctors: [jaiveer, komal]
 related: [wisdom-tooth-warning-signs-and-removal]
 approved: false
 ---

@@ -6,7 +6,7 @@ description: "Treatment for bleeding gums, gum disease and bad breath in Sector 
 summary: "Bleeding gums and bad breath often share a cause: plaque and tartar under the gum line. Scaling and root planing clean it away."
 group: "Repair and relief"
 order: 3
-doctors: [komal, jaiveer]
+doctors: [jaiveer, komal]
 related: [gum-depigmentation]
 approved: false
 ---

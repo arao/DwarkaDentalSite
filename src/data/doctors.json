@@ -1,17 +1,8 @@
 {
-  "komal": {
-    "slug": "dr-komal-yadav",
-    "name": "Dr. Komal Yadav",
-    "role": "Dental surgeon and founder",
-    "focus": "Special interest in children's and preventive dentistry",
-    "qualifications": ["BDS, Sudha Rustagi College of Dental Sciences and Research, Faridabad, 2015"],
-    "since": 2018,
-    "registration": { "number": "HN008350", "council": "Haryana State Dental Council", "year": 2017 }
-  },
   "jaiveer": {
     "slug": "dr-jaiveer-yadav",
     "name": "Dr. Jaiveer Yadav",
-    "role": "Prosthodontist",
+    "role": "Founder, lead dentist and prosthodontist",
     "focus": "Implants, crowns, bridges and full mouth rehabilitation",
     "qualifications": [
       "MDS Prosthodontics, SGT, Gurugram, 2017",
@@ -20,5 +11,14 @@
     "post": "Reader (Associate Professor), SGT University",
     "since": 2012,
     "registration": { "number": "A-9169", "council": "Delhi State Dental Council", "year": 2011 }
+  },
+  "komal": {
+    "slug": "dr-komal-yadav",
+    "name": "Dr. Komal Yadav",
+    "role": "Dental surgeon",
+    "focus": "Special interest in children's and preventive dentistry",
+    "qualifications": ["BDS, Sudha Rustagi College of Dental Sciences and Research, Faridabad, 2015"],
+    "since": 2018,
+    "registration": { "number": "HN008350", "council": "Haryana State Dental Council", "year": 2017 }
   }
 }

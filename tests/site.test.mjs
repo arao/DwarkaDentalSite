@@ -89,6 +89,15 @@ for (const { label, site, base, preview } of builds) {
       assert.equal(read('/kids-dentistry/').includes(draftOnlyText), preview);
     });
 
+    await t.test('names Dr. Jaiveer as founder and lists him first', () => {
+      assert.match(visibleText(read('/dr-jaiveer-yadav/')), /founded Dwarka Dental/);
+      assert.doesNotMatch(read('/dr-komal-yadav/').match(/<main[\s\S]*<\/main>/)[0], /found(er|ed)/i);
+      for (const path of ['/', '/dentist-dwarka-dental-about-us/', '/root-canal-treatment/']) {
+        const main = read(path).match(/<main[\s\S]*<\/main>/)[0];
+        assert.ok(main.indexOf('/dr-jaiveer-yadav/') < main.indexOf('/dr-komal-yadav/'), path);
+      }
+    });
+
     await t.test('sends calls and WhatsApp to the main number', () => {
       for (const { file, html } of fullPages) {
         assert.ok(html.includes('tel:+919599642551') && html.includes('wa.me/919599642551'), file);
