@@ -6,6 +6,7 @@ import InstagramIcon from '../components/InstagramIcon.astro';
 import ClinicMap from '../components/ClinicMap.astro';
 import VisitFacts from '../components/VisitFacts.astro';
 import clinic from '../data/clinic.json';
+import doctors from '../data/doctors.json';
 import { defaultMessage, telHref } from '../lib/links';
 import { breadcrumbSchema } from '../lib/schema';
 const phones = [
@@ -20,11 +21,14 @@ const phones = [
   <div class="wrap band">
     <VisitFacts />
     <ClinicMap />
+    <h2>Finding the right clinic</h2>
+    <p class="right-clinic">Other dental clinics in Dwarka have similar names. We are in Sunview Apartments, Pocket 4, Sector 11, and our dentists are {Object.values(doctors).map(({ name }) => name).join(' and ')}. Before you travel or pay, check that you have one of the numbers below.</p>
     <h2>Phone, email and Instagram</h2>
     <ul>{phones.map(({ label, number, note }) => <li><a href={telHref(number)}>{label}</a> {note}</li>)}<li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li><li><a href={clinic.instagram.url} aria-label={`Instagram ${clinic.instagram.label}`}><InstagramIcon />{clinic.instagram.label}</a></li></ul>
   </div>
 </Base>
 <style>
   h2 { margin-top: 4rem; font-size: 1.8rem; }
+  .right-clinic { max-width: 38rem; margin-top: 0.75rem; font-size: 1.25rem; line-height: 1.45; }
   li a { display: inline-block; padding-block: 0.6rem; font-size: 1.25rem; font-weight: 600; }
 </style>

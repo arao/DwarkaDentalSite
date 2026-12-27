@@ -5,6 +5,7 @@ import PageHead from './PageHead.astro';
 import BookingActions from './BookingActions.astro';
 import VisitFacts from './VisitFacts.astro';
 import { doctorSchema, breadcrumbSchema } from '../lib/schema';
+import { greeting } from '../lib/booking.js';
 interface Props { doctor: any; title: string; description: string; photo: ImageMetadata; second: ImageMetadata; secondAlt: string }
 const { doctor, title, description, photo, second, secondAlt } = Astro.props;
 const trail = [{ name: 'Home', path: '/' }, { name: 'Our dentists', path: '/dentist-dwarka-dental-about-us/' }];
@@ -12,7 +13,7 @@ const { registration } = doctor;
 ---
 <Base title={title} description={description} ground="tint" schema={[doctorSchema(doctor), breadcrumbSchema([...trail, { name: doctor.name, path: `/${doctor.slug}/` }])]}>
   <PageHead heading={doctor.name} lead={`${doctor.role}. ${doctor.focus}.`} trail={trail}>
-    <BookingActions message={`Hello Dwarka Dental, I would like an appointment with ${doctor.name}.`} />
+    <BookingActions message={`${greeting} I would like an appointment with ${doctor.name}.`} />
   </PageHead>
   <div class="wrap columns">
     <div class="photos">

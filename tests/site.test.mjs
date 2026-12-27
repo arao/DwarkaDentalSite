@@ -146,6 +146,19 @@ for (const { label, site, base, preview } of builds) {
       for (const { file, html } of pages) assert.doesNotMatch(html, /practo/i, file);
     });
 
+    await t.test('tells patients which Dwarka Dental this is', () => {
+      const description = first(read('/'), /<meta name="description" content="([^"]+)/);
+      for (const text of [description, visibleText(read('/contact-us/'))]) {
+        assert.match(text, /Dr\. Jaiveer Yadav and Dr\. Komal Yadav/);
+        assert.match(text, /Sector 11/);
+      }
+      for (const { file, html } of pages) {
+        for (const [, text] of html.matchAll(/wa\.me\/\d+\?text=([^"&]+)/g)) {
+          assert.match(decodeURIComponent(text), /^Hello Dwarka Dental, Sector 11 \(Dr\. Jaiveer and Dr\. Komal\)\. I /, file);
+        }
+      }
+    });
+
     await t.test('shows the clinic on a map that loads late, and says so on the privacy page', () => {
       for (const path of ['/', '/contact-us/']) {
         const [map] = read(path).match(/<iframe[^>]*>/) ?? [];

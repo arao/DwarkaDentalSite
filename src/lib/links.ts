@@ -1,5 +1,5 @@
 import clinic from '../data/clinic.json';
-import { whatsappHref } from './booking.js';
+import { greeting, whatsappHref } from './booking.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -10,4 +10,4 @@ export const mapHref = clinic.googleListing;
 export const hoursLines = clinic.hours.map(({ label, sessions }) => ({ label, times: sessions.map((session) => session.label).join(' and ') }));
 export const hoursText = hoursLines.map(({ label, times }) => `${label} ${times}`).join(', ');
 export const isPreview = new URL(import.meta.env.SITE).hostname !== 'dwarkadental.in';
-export const defaultMessage = 'Hello Dwarka Dental, I would like to book an appointment.';
+export const defaultMessage = `${greeting} I would like to book an appointment.`;

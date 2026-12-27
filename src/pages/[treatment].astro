@@ -13,6 +13,7 @@ import inChair from '../assets/photos/child-in-chair.jpg';
 import childVisit from '../assets/child-visit.svg?url';
 import { href, isPreview } from '../lib/links';
 import { breadcrumbSchema } from '../lib/schema';
+import { greeting } from '../lib/booking.js';
 
 export async function getStaticPaths() {
   const treatments = await getCollection('treatments');
@@ -29,7 +30,7 @@ const { Content } = await render(entry);
 const showFullText = Boolean(entry.body?.trim()) && (entry.data.approved || isPreview);
 const photos = { komal, jaiveer };
 const treating = entry.data.doctors.map((key) => ({ ...doctors[key], photo: photos[key] }));
-const message = `Hello Dwarka Dental, I would like to ask about ${name.toLowerCase()}.`;
+const message = `${greeting} I would like to ask about ${name.toLowerCase()}.`;
 const trail = [{ name: 'Home', path: '/' }, { name: 'Treatments', path: '/treatments/' }];
 ---
 <Base title={title} description={description} ground="tint" forChildren={forChildren} schema={[breadcrumbSchema([...trail, { name, path: `/${entry.id}/` }])]}>

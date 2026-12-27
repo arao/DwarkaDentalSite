@@ -1,3 +1,5 @@
+export const greeting = 'Hello Dwarka Dental, Sector 11 (Dr. Jaiveer and Dr. Komal).';
+
 const dayName = (isoDate) => new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-IN', { weekday: 'long', timeZone: 'UTC' });
 const sessionsOn = (isoDate, hours) => hours.find(({ days }) => days.includes(dayName(isoDate))).sessions;
 
@@ -28,7 +30,7 @@ export function timeProblem(isoDate, time, now, hours) {
 
 export function buildMessage({ name, forWhom, reason, date, time, note }) {
   const lines = [
-    'Hello Dwarka Dental, I would like to book an appointment.',
+    `${greeting} I would like to book an appointment.`,
     `Name: ${name}`,
     `For: ${forWhom}`,
     `Reason: ${reason}`,

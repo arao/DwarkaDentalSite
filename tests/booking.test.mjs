@@ -49,6 +49,7 @@ test('message carries every answer and leaves out what was not filled in', () =>
   const full = buildMessage({
     name: 'Asha', forWhom: 'My child', reason: 'Tooth pain', date: '2027-01-05', time: 'Evening', note: 'Nervous',
   });
+  assert.match(full, /^Hello Dwarka Dental, Sector 11 /);
   assert.match(full, /Asha/);
   assert.match(full, /My child/);
   assert.match(full, /Tooth pain/);
