@@ -1,12 +1,72 @@
 ---
+import logoMark from '../assets/logo-mark.svg?raw';
+import childVisit from '../assets/child-visit.svg?raw';
+
 const palettes = [
   { id: 'marigold', name: 'Marigold', tint: '#d5f2f2', action: '#ffc53d' },
   { id: 'coral', name: 'Coral', tint: '#ebe6fb', action: '#ff8a70' },
   { id: 'green', name: 'Clinic green', tint: '#e4f5d6', action: '#8fdc5a' },
   { id: 'sunny', name: 'Sunny', tint: '#fff0c2', action: '#33229a' },
   { id: 'clean', name: 'Clean white', tint: '#f3f5fc', action: '#00719a' },
+  { id: 'neem', name: 'Neem', tint: '#0f4a35', action: '#ffdf80' },
+  { id: 'haldi', name: 'Haldi', tint: '#ffd02e', action: '#9c0f56' },
+  { id: 'jodhpur', name: 'Jodhpur', tint: '#a3cbf3', action: '#ff8c1a' },
+  { id: 'lotus', name: 'Lotus', tint: '#ffc9d9', action: '#cf1d68' },
 ];
+
+const recoloured = [
+  { id: 'neem', brand: '#0f4a35', second: '#36822a', ink: '#0a2b1f' },
+  { id: 'haldi', brand: '#9c0f56', second: '#0f7a3f', ink: '#4a0a2c' },
+  { id: 'jodhpur', brand: '#0f2f6b', second: '#1462c4', ink: '#0a1f4a' },
+  { id: 'lotus', brand: '#06505c', second: '#cf1d68', ink: '#0a343c' },
+];
+const neemOnDark = { brand: '#f1f8dc', second: '#8fd05a', ink: '#f1f8dc' };
+
+type Colours = { brand: string; second: string; ink: string };
+const recolour = (svg: string, { brand, second, ink }: Colours) => {
+  const painted = svg.replace(/#33229a/gi, brand).replace(/#0095c8/gi, second).replace(/#1b1450/gi, ink);
+  return `url("data:image/svg+xml,${encodeURIComponent(painted)}")`;
+};
+const recolouredCss = recoloured.map(({ id, ...colours }) => `
+  [data-palette='${id}'] {
+    --brand: ${colours.brand}; --second: ${colours.second}; --ink: ${colours.ink};
+    --logo: ${recolour(logoMark, colours)};
+    --child-visit: ${recolour(childVisit, colours)};
+  }
+  [data-palette='${id}'] .brand img { content: var(--logo); }
+  [data-palette='${id}'] :is(.children > img, .art) { content: var(--child-visit); }
+  [data-palette='${id}'] .join image { display: none; }
+  [data-palette='${id}'] .join .drawing {
+    background: var(--logo) calc(var(--drawing) * 110 / 400) calc(var(--drawing) * 70 / 400) / calc(var(--drawing) * 259 / 400) auto no-repeat;
+  }`).join('') + `
+  [data-palette='neem'] body:not(.for-children) .band-tint { --logo: ${recolour(logoMark, neemOnDark)}; }`;
 ---
+<style is:inline set:html={recolouredCss}></style>
+<style is:inline>
+  [data-palette='coral'] { --tint: #ebe6fb; --action: #ff8a70; --second: #d8507f; }
+  [data-palette='green'] { --tint: #e4f5d6; --action: #8fdc5a; --second: #2f9e44; }
+  [data-palette='sunny'] { --tint: #fff0c2; --action: #33229a; --action-text: #fff; }
+  [data-palette='clean'] { --tint: #f3f5fc; --action: #00719a; --action-text: #fff; }
+
+  [data-palette='neem'] { --brand-deep: #06231a; --tint: #e6f0d3; --action: #ffdf80; --action-text: #0a2b1f; }
+  [data-palette='neem'] main { --action: #0f4a35; --action-text: #fff; }
+  [data-palette='neem'] body:not(.for-children) :is(.site-header.band-tint, .hero, .page-head) {
+    --tint: #0f4a35; --brand: #f1f8dc; --second: #8fd05a; --ink: #f1f8dc;
+    --action: #ffdf80; --action-text: #0a2b1f; color: var(--ink);
+  }
+  [data-palette='neem'] body:not(.for-children) :is(.site-header.band-tint, .hero, .page-head) :is(.picker li a, .button-quiet:hover, .nav-small nav a) { color: #0f4a35; }
+  [data-palette='neem'] body:not(.for-children) :is(.site-header.band-tint, .hero, .page-head) :focus-visible { box-shadow: 0 0 0 3px var(--tint); }
+  [data-palette='neem'] .hero .picker li a:is(:hover, [aria-expanded='true']) { background: var(--second); border-color: var(--second); color: #0a2b1f; }
+
+  [data-palette='haldi'] { --brand-deep: #6d083a; --tint: #fff0b0; --action: #9c0f56; --action-text: #fff; }
+  [data-palette='haldi'] body:not(.for-children) :is(.site-header.band-tint, .hero, .page-head) { --tint: #ffd02e; }
+  [data-palette='haldi'] .for-children { --tint: #ffd3e2; }
+
+  [data-palette='jodhpur'] { --brand-deep: #0a1f4a; --tint: #a3cbf3; --action: #ff8c1a; --action-text: #0a1f4a; }
+  [data-palette='jodhpur'] .for-children { --tint: #ffd6a1; }
+
+  [data-palette='lotus'] { --brand-deep: #033841; --tint: #ffc9d9; --action: #cf1d68; --action-text: #fff; }
+</style>
 <div class="palettes" role="group" aria-label="Try a colour palette">
   {palettes.map(({ id, name, tint, action }) => (
     <button type="button" data-choose={id} aria-pressed="false">
@@ -16,11 +76,14 @@ const palettes = [
 </div>
 <script is:inline>
   (() => {
+    const strip = document.querySelector('.palettes');
     const buttons = [...document.querySelectorAll('[data-choose]')];
     const ids = buttons.map((button) => button.dataset.choose);
     const choose = (id) => {
       document.documentElement.dataset.palette = id;
       for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.choose === id));
+      const chosen = buttons[ids.indexOf(id)];
+      strip.scrollLeft = chosen.offsetLeft - (strip.clientWidth - chosen.offsetWidth) / 2;
     };
     const wanted = [new URLSearchParams(location.search).get('palette'), sessionStorage.getItem('palette')].find((id) => ids.includes(id));
     choose(wanted ?? ids[0]);
@@ -32,16 +95,11 @@ const palettes = [
   })();
 </script>
 <style>
-  .palettes { display: flex; gap: 0.25rem; overflow-x: auto; padding: 0 var(--edge); background: var(--ink); scrollbar-width: none; }
-  @media (min-width: 60rem) { .palettes { justify-content: center; } }
+  .palettes { position: relative; display: flex; gap: 0.25rem; overflow-x: auto; padding: 0 var(--edge); background: var(--ink); scrollbar-width: none; }
+  .palettes::after { content: ''; position: sticky; right: calc(-1 * var(--edge)); flex: none; width: 3rem; margin-left: -1rem; background: linear-gradient(90deg, transparent, var(--ink)); pointer-events: none; }
   button { display: flex; flex: none; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.7rem; border: 0; border-bottom: 3px solid transparent; background: none; color: #fff; font: inherit; font-size: 1rem; cursor: pointer; }
+  @media (min-width: 60rem) { button:first-child { margin-left: auto; } button:last-child { margin-right: auto; } }
   button[aria-pressed='true'] { border-color: #fff; font-weight: 700; }
   button:focus-visible { outline-color: #fff; outline-offset: -4px; box-shadow: none; }
   .swatch { width: 1.5rem; height: 1.5rem; border: 2px solid #fff; border-radius: 50%; }
-</style>
-<style is:global>
-  [data-palette='coral'] { --tint: #ebe6fb; --action: #ff8a70; --second: #d8507f; }
-  [data-palette='green'] { --tint: #e4f5d6; --action: #8fdc5a; --second: #2f9e44; }
-  [data-palette='sunny'] { --tint: #fff0c2; --action: #33229a; --action-text: #fff; }
-  [data-palette='clean'] { --tint: #f3f5fc; --action: #00719a; --action-text: #fff; }
 </style>
