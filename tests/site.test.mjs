@@ -149,7 +149,7 @@ for (const { label, site, base, preview } of builds) {
     await t.test('links the clinic Instagram from every page and tells search engines it is ours', () => {
       const instagram = 'https://www.instagram.com/dentaldwarka/';
       for (const { file, html } of pages) {
-        if (html.includes('<footer')) assert.ok(html.includes(`href="${instagram}"`), file);
+        if (html.includes('<footer')) assert.ok(html.includes(`href="${instagram}" aria-label="Instagram @dentaldwarka"`), file);
       }
       assert.ok(read('/').includes(`"sameAs":["${instagram}"]`));
     });

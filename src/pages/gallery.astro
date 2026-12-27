@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
 import clinic from '../data/clinic.json';
 import { breadcrumbSchema } from '../lib/schema';
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
@@ -17,7 +18,7 @@ const photos = [
 ].map(([file, caption]) => ({ src: files[`../assets/photos/${file}.jpg`].default, caption }));
 ---
 <Base title="Clinic Photos | Dwarka Dental, Sector 11, New Delhi" description="See the reception, treatment rooms and sterilisation equipment at Dwarka Dental in Sunview Apartments, Sector 11, Dwarka, before you visit." ground="tint" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Clinic photos', path: '/gallery/' }])]}>
-  <PageHead heading="Clinic photos" lead="See where you are coming before you come."><p><a class="instagram" href={clinic.instagram.url}>See more on Instagram, {clinic.instagram.label}</a></p></PageHead>
+  <PageHead heading="Clinic photos" lead="See where you are coming before you come."><p>See more at <a class="instagram" href={clinic.instagram.url} aria-label={`Instagram ${clinic.instagram.label}`}><InstagramIcon />{clinic.instagram.label}</a></p></PageHead>
   <ul class="wrap band">
     {photos.map(({ src, caption }, index) => (
       <li><figure><Image src={src} alt="" widths={[360, 640, 1120]} sizes="(min-width: 48rem) 35rem, 100vw" quality={72} loading={index === 0 ? 'eager' : 'lazy'} /><figcaption>{caption}</figcaption></figure></li>

@@ -8,6 +8,7 @@ import clinic from '../data/clinic.json';
 import doctors from '../data/doctors.json';
 import { defaultMessage, hoursLines, href, isPreview, mapHref, telHref, whatsappTo } from '../lib/links';
 import { clinicSchema } from '../lib/schema';
+import InstagramIcon from '../components/InstagramIcon.astro';
 import PreviewPalettes from '../components/PreviewPalettes.astro';
 
 interface Props { title: string; description: string; schema?: object[]; ground?: 'tint' | 'white'; index?: boolean; forChildren?: boolean }
@@ -89,7 +90,7 @@ const { main } = clinic.phones;
           <li><a href={telHref(clinic.phones.emergency.number)}>{clinic.phones.emergency.label}</a> emergencies</li>
           <li><a href={telHref(clinic.phones.landline.number)}>{clinic.phones.landline.label}</a></li>
           <li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li>
-          <li><a href={clinic.instagram.url}>Instagram {clinic.instagram.label}</a></li>
+          <li><a href={clinic.instagram.url} aria-label={`Instagram ${clinic.instagram.label}`}><InstagramIcon />{clinic.instagram.label}</a></li>
           <li><a href={href('/privacy/')}>Privacy</a></li>
         </ul>
         <p class="registrations">

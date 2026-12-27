@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import BookingActions from '../components/BookingActions.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
 import VisitFacts from '../components/VisitFacts.astro';
 import clinic from '../data/clinic.json';
 import { defaultMessage, telHref } from '../lib/links';
@@ -18,7 +19,7 @@ const phones = [
   <div class="wrap band">
     <VisitFacts />
     <h2>Phone, email and Instagram</h2>
-    <ul>{phones.map(({ label, number, note }) => <li><a href={telHref(number)}>{label}</a> {note}</li>)}<li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li><li><a href={clinic.instagram.url}>{clinic.instagram.label}</a> Instagram</li></ul>
+    <ul>{phones.map(({ label, number, note }) => <li><a href={telHref(number)}>{label}</a> {note}</li>)}<li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li><li><a href={clinic.instagram.url} aria-label={`Instagram ${clinic.instagram.label}`}><InstagramIcon />{clinic.instagram.label}</a></li></ul>
   </div>
 </Base>
 <style>
