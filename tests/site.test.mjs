@@ -103,7 +103,8 @@ for (const { label, site, base, preview } of builds) {
         assert.doesNotMatch(html, /\b[59]\sPM/, file);
         assert.ok(html.includes('"opens":"16:30","closes":"20:30"'), file);
       }
-      for (const path of ['/', '/book-appointment/', '/contact-us/', '/root-canal-treatment/']) assert.match(visibleText(read(path)), /Emergency\s+Call Dr\. Jaiveer Yadav/, path);
+      for (const path of ['/', '/book-appointment/', '/contact-us/', '/root-canal-treatment/']) assert.match(visibleText(read(path)), /Emergency\s+Call Dr\. Jaiveer Yadav, even when the clinic is closed\s+88601 33673/, path);
+      assert.match(visibleText(read('/')), /In an emergency, call Dr\. Jaiveer Yadav on\s+88601 33673/);
     });
 
     await t.test('sends calls and WhatsApp to the main number', () => {

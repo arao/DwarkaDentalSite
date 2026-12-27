@@ -86,7 +86,7 @@ const { main } = clinic.phones;
         </address>
         <ul>
           <li><a href={telHref(main.number)}>{main.label}</a></li>
-          <li><a href={telHref(clinic.phones.second.number)}>{clinic.phones.second.label}</a></li>
+          <li><a href={telHref(clinic.phones.emergency.number)}>{clinic.phones.emergency.label}</a> emergencies</li>
           <li><a href={telHref(clinic.phones.landline.number)}>{clinic.phones.landline.label}</a></li>
           <li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li>
           <li><a href={href('/privacy/')}>Privacy</a></li>

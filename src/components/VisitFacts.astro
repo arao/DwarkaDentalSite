@@ -7,7 +7,7 @@ const { bookButton = true } = Astro.props;
 <dl class="facts">
   <div class="fee"><dt>Doctor's consultation</dt><dd>₹{clinic.consultationFee}</dd></div>
   <div><dt>Open</dt><dd>{clinic.hours.daysLabel}<br />{clinic.hours.sessions.map(({ label }) => <>{label}<br /></>)}{clinic.hours.closedLabel}</dd></div>
-  <div><dt>Emergency</dt><dd>Call Dr. Jaiveer Yadav, even when the clinic is closed<br /><a href={telHref(clinic.phones.main.number)}>{clinic.phones.main.label}</a></dd></div>
+  <div><dt>Emergency</dt><dd>Call Dr. Jaiveer Yadav, even when the clinic is closed<br /><a href={telHref(clinic.phones.emergency.number)}>{clinic.phones.emergency.label}</a></dd></div>
   <div><dt>Address</dt><dd>{clinic.address.street}, {clinic.address.city} {clinic.address.postalCode}<br /><a href={mapHref}>Open in Google Maps</a></dd></div>
   <div><dt>Payment and parking</dt><dd>{clinic.payment}<br />{clinic.parking}</dd></div>
 </dl>

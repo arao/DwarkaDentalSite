@@ -7,7 +7,7 @@ const clinicId = absolute('/') + '#clinic';
 
 type Doctor = (typeof doctors)[keyof typeof doctors];
 
-const allPhones = [clinic.phones.main, clinic.phones.second, clinic.phones.landline, ...clinic.phones.others];
+const allPhones = [clinic.phones.main, clinic.phones.emergency, clinic.phones.landline, ...clinic.phones.others];
 
 export const clinicSchema = () => ({
   '@context': 'https://schema.org',

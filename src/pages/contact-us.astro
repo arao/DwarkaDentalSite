@@ -8,7 +8,7 @@ import { defaultMessage, telHref } from '../lib/links';
 import { breadcrumbSchema } from '../lib/schema';
 const phones = [
   { ...clinic.phones.main, note: 'call or WhatsApp' },
-  { ...clinic.phones.second, note: 'call or WhatsApp' },
+  { ...clinic.phones.emergency, note: 'emergencies, Dr. Jaiveer Yadav; also on WhatsApp' },
   { ...clinic.phones.landline, note: 'landline' },
   ...clinic.phones.others.map((phone) => ({ ...phone, note: 'call' })),
 ];
