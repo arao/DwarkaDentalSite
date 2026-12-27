@@ -13,7 +13,7 @@ const requiredPages = [
 ];
 const redirects = { '/blog/': '/treatments/', '/contact/': '/contact-us/' };
 const builds = [
-  { label: 'preview', site: 'https://arao.github.io', base: '/dwarka-dental', preview: true },
+  { label: 'preview', site: 'https://arao.github.io', base: '/DwarkaDentalSite', preview: true },
   { label: 'live', site: 'https://dwarkadental.in', base: '', preview: false },
 ];
 const draftOnlyText = 'Use a rice-grain smear of fluoride toothpaste';

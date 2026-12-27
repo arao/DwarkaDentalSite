@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 const site = process.env.SITE_URL ?? 'https://arao.github.io';
-const base = process.env.BASE_PATH ?? '/dwarka-dental';
+const base = process.env.BASE_PATH ?? '/DwarkaDentalSite';
 
 export default defineConfig({
   site,
