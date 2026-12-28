@@ -126,8 +126,16 @@ for (const { label, site, base, preview } of builds) {
     await t.test('sends calls and WhatsApp to the main number', () => {
       for (const { file, html } of fullPages) {
         assert.ok(html.includes('tel:+919599642551') && html.includes('wa.me/919599642551'), file);
-        assert.ok(!html.includes('wa.me/918860133673'), file);
+        if (!file.includes('contact-us')) assert.ok(!html.includes('wa.me/918860133673'), file);
       }
+    });
+
+    await t.test('names every contact icon for screen readers and keeps emergencies in words', () => {
+      const contacts = read('/contact-us/').match(/<ul class="contacts"[\s\S]*?<\/ul>/)[0];
+      const links = contacts.match(/<a [^>]*>/g);
+      assert.equal(links.length, 8);
+      for (const link of links) assert.match(link, /aria-label="(Call|WhatsApp|Email|Instagram) [^"]+"/);
+      assert.match(visibleText(contacts), /88601 33673\s+Emergencies/);
     });
 
     await t.test('shows the colour choices only in preview', () => {

@@ -2,19 +2,23 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import BookingActions from '../components/BookingActions.astro';
-import InstagramIcon from '../components/InstagramIcon.astro';
+import Icon from '../components/Icon.astro';
 import ClinicMap from '../components/ClinicMap.astro';
 import VisitFacts from '../components/VisitFacts.astro';
 import clinic from '../data/clinic.json';
 import doctors from '../data/doctors.json';
-import { defaultMessage, telHref } from '../lib/links';
+import { defaultMessage, telHref, whatsappTo } from '../lib/links';
+import { greeting, whatsappHref } from '../lib/booking.js';
 import { breadcrumbSchema } from '../lib/schema';
-const phones = [
-  { ...clinic.phones.main, note: 'call or WhatsApp' },
-  { ...clinic.phones.emergency, note: 'emergencies, Dr. Jaiveer Yadav; also on WhatsApp' },
-  { ...clinic.phones.landline, note: 'landline' },
-  ...clinic.phones.others.map((phone) => ({ ...phone, note: 'call' })),
-];
+const { main, emergency, landline, others } = clinic.phones;
+const contacts = [
+  { icon: 'phone', label: main.label, href: telHref(main.number), spoken: `Call ${main.label}`, whatsapp: whatsappTo(defaultMessage) },
+  { icon: 'phone', label: emergency.label, href: telHref(emergency.number), spoken: `Call ${emergency.label}, emergencies, Dr. Jaiveer Yadav`, whatsapp: whatsappHref(emergency.number.replace('+', ''), `${greeting} I have a dental emergency.`), note: 'Emergencies' },
+  { icon: 'landline', label: landline.label, href: telHref(landline.number), spoken: `Call ${landline.label}, landline` },
+  ...others.map(({ label, number }) => ({ icon: 'phone', label, href: telHref(number), spoken: `Call ${label}` })),
+  { icon: 'mail', label: clinic.email, href: `mailto:${clinic.email}`, spoken: `Email ${clinic.email}` },
+  { icon: 'instagram', label: clinic.instagram.label, href: clinic.instagram.url, spoken: `Instagram ${clinic.instagram.label}` },
+] as const;
 ---
 <Base title="Contact Dwarka Dental: Address, Hours, Phone | Sector 11" description="Dwarka Dental, Sunview Apartments, Flat no 564, Pocket 4, Sector 11, Dwarka, New Delhi 110075. Call or WhatsApp 95996 42551. Open every day, Monday evenings only." ground="tint" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Find us', path: '/contact-us/' }])]}>
   <PageHead heading="Find us" lead="We are in Sunview Apartments, Pocket 4, Sector 11, Dwarka."><BookingActions message={defaultMessage} /></PageHead>
@@ -23,12 +27,24 @@ const phones = [
     <ClinicMap />
     <h2>Finding the right clinic</h2>
     <p class="right-clinic">Other dental clinics in Dwarka have similar names. We are in Sunview Apartments, Pocket 4, Sector 11, and our dentists are {Object.values(doctors).map(({ name }) => name).join(' and ')}. Before you travel or pay, check that you have one of the numbers below.</p>
-    <h2>Phone, email and Instagram</h2>
-    <ul>{phones.map(({ label, number, note }) => <li><a href={telHref(number)}>{label}</a> {note}</li>)}<li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li><li><a href={clinic.instagram.url} aria-label={`Instagram ${clinic.instagram.label}`}><InstagramIcon />{clinic.instagram.label}</a></li></ul>
+    <h2>Contact us</h2>
+    <ul class="contacts">
+      {contacts.map((contact) => (
+        <li>
+          <a href={contact.href} aria-label={contact.spoken}><Icon name={contact.icon} />{contact.label}</a>
+          {'whatsapp' in contact && <a class="whatsapp" href={contact.whatsapp} aria-label={`WhatsApp ${contact.label}`} title="WhatsApp"><Icon name="whatsapp" /></a>}
+          {'note' in contact && <span>{contact.note}</span>}
+        </li>
+      ))}
+    </ul>
   </div>
 </Base>
 <style>
   h2 { margin-top: 4rem; font-size: 1.8rem; }
   .right-clinic { max-width: 38rem; margin-top: 0.75rem; font-size: 1.25rem; line-height: 1.45; }
-  li a { display: inline-block; padding-block: 0.6rem; font-size: 1.25rem; font-weight: 600; }
+  .contacts { margin-top: 0.75rem; }
+  li { display: flex; flex-wrap: wrap; align-items: center; }
+  li a { display: inline-flex; align-items: center; min-height: 3rem; font-size: 1.25rem; font-weight: 600; }
+  .whatsapp { justify-content: center; min-width: 3rem; font-size: 1.4rem; }
+  .whatsapp :global(svg) { margin-right: 0; }
 </style>
