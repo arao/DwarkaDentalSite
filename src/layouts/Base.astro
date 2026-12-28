@@ -7,6 +7,7 @@ import logoWhite from '../assets/logo-mark-white.svg?url';
 import clinic from '../data/clinic.json';
 import doctors from '../data/doctors.json';
 import { defaultMessage, hoursLines, href, isPreview, mapHref, telHref, whatsappTo } from '../lib/links';
+import { analyticsToken } from '../lib/analytics';
 import { clinicSchema } from '../lib/schema';
 import Icon from '../components/Icon.astro';
 import PreviewPalettes from '../components/PreviewPalettes.astro';
@@ -104,6 +105,7 @@ const { main } = clinic.phones;
       <a href={telHref(main.number)}>Call</a>
       <a href={whatsappTo(defaultMessage)}>WhatsApp</a>
     </div>
+    {analyticsToken && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>}
   </body>
 </html>
 

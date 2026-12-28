@@ -26,7 +26,7 @@ for (const { label, site, base, preview } of builds) {
     const out = join(import.meta.dirname, '..', '.check', label);
     rmSync(out, { recursive: true, force: true });
     execFileSync('npx', ['astro', 'build', '--outDir', out], {
-      env: { ...process.env, SITE_URL: site, BASE_PATH: base || '/' }, stdio: 'pipe',
+      env: { ...process.env, SITE_URL: site, BASE_PATH: base || '/', CLOUDFLARE_ANALYTICS_TOKEN: 'test-token' }, stdio: 'pipe',
     });
     const read = (path) => readFileSync(join(out, path, 'index.html'), 'utf8');
     const pages = readdirSync(out, { recursive: true }).filter((file) => file.endsWith('.html'))
@@ -141,6 +141,14 @@ for (const { label, site, base, preview } of builds) {
         assert.equal(footer.match(/<a [^>]*aria-label="(Call|Email|Instagram) [^"]+"[^>]*>\s*<svg/g)?.length, 5, file);
         assert.match(visibleText(footer), /88601 33673\s+emergencies/, file);
       }
+    });
+
+    await t.test('counts visits only on the real site, and says so on the privacy page', () => {
+      for (const { file, html } of fullPages) {
+        const counted = html.includes('src="https://static.cloudflareinsights.com/beacon.min.js"') && html.includes('test-token');
+        assert.equal(counted, !preview, file);
+      }
+      assert.equal(visibleText(read('/privacy/')).includes('Cloudflare Web Analytics'), !preview);
     });
 
     await t.test('shows the colour choices only in preview', () => {
