@@ -183,6 +183,8 @@ for (const { label, site, base, preview } of builds) {
         const main = visibleText(read(path).match(/<main[\s\S]*<\/main>/)[0]);
         assert.ok(main.includes('₹500') && main.includes('Pocket 4'), path);
       }
+      const home = visibleText(read('/').match(/<main[\s\S]*<\/main>/)[0]);
+      assert.ok(home.indexOf('₹500') > home.indexOf('Plan your visit'), 'the fee is not a headline');
       assert.match(visibleText(read('/').match(/<h1[\s\S]*?<\/h1>/)[0]), /dental clinic in Sector 11, Dwarka/);
     });
 
