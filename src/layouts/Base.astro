@@ -86,10 +86,10 @@ const { main } = clinic.phones;
           <ul class="hours">{hoursLines.map(({ label, times }) => <li>{label}: {times}</li>)}</ul>
         </address>
         <ul>
-          <li><a href={telHref(main.number)}>{main.label}</a></li>
-          <li><a href={telHref(clinic.phones.emergency.number)}>{clinic.phones.emergency.label}</a> emergencies</li>
-          <li><a href={telHref(clinic.phones.landline.number)}>{clinic.phones.landline.label}</a></li>
-          <li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li>
+          <li><a href={telHref(main.number)} aria-label={`Call ${main.label}`}><Icon name="phone" />{main.label}</a></li>
+          <li><a href={telHref(clinic.phones.emergency.number)} aria-label={`Call ${clinic.phones.emergency.label}, emergencies, Dr. Jaiveer Yadav`}><Icon name="phone" />{clinic.phones.emergency.label}</a> emergencies</li>
+          <li><a href={telHref(clinic.phones.landline.number)} aria-label={`Call ${clinic.phones.landline.label}, landline`}><Icon name="landline" />{clinic.phones.landline.label}</a></li>
+          <li><a href={`mailto:${clinic.email}`} aria-label={`Email ${clinic.email}`}><Icon name="mail" />{clinic.email}</a></li>
           <li><a href={clinic.instagram.url} aria-label={`Instagram ${clinic.instagram.label}`}><Icon name="instagram" />{clinic.instagram.label}</a></li>
           <li><a href={href('/privacy/')}>Privacy</a></li>
         </ul>

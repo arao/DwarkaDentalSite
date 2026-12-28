@@ -136,6 +136,11 @@ for (const { label, site, base, preview } of builds) {
       assert.equal(links.length, 8);
       for (const link of links) assert.match(link, /aria-label="(Call|WhatsApp|Email|Instagram) [^"]+"/);
       assert.match(visibleText(contacts), /88601 33673\s+Emergencies/);
+      for (const { file, html } of fullPages) {
+        const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
+        assert.equal(footer.match(/<a [^>]*aria-label="(Call|Email|Instagram) [^"]+"[^>]*>\s*<svg/g)?.length, 5, file);
+        assert.match(visibleText(footer), /88601 33673\s+emergencies/, file);
+      }
     });
 
     await t.test('shows the colour choices only in preview', () => {
